@@ -1,0 +1,27 @@
+# Der Entwurfs-Agent darf aus der Cloud nur Zweige "claude/..." pushen. Neue Entwurfsordner von dort kommen hier auf main.
+name: Entwuerfe veroeffentlichen
+on:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: write
+  pages: write
+concurrency: veroeffentlichen
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - env:
+          SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin "$SHA"
+          git ls-tree -d --name-only "$SHA" | grep -E '^[a-z0-9-]+-entwurf$' | while read -r d; do
+            [ -e "$d" ] || git checkout "$SHA" -- "$d/index.html"
+          done
+          git diff --cached --quiet && exit 0
+          git -c user.name=Simibuild -c user.email=269981701+Simibuild@users.noreply.github.com commit -qm "Neue Entwürfe"
+          git push -q origin main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
