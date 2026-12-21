@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<script>
+/* fluessig: entpackt die Bilder der Scroll-Sequenz im Hintergrund, damit das Scrollen nicht stockt */
+(function () {
+  if (!window.createImageBitmap || !window.fetch || !window.CanvasRenderingContext2D) return;
+  var P = CanvasRenderingContext2D.prototype, draw = P.drawImage;
+  var RE = /^(.*?)(\d{3,4})(\.(?:webp|jpe?g)(?:\?.*)?)$/i;
+  var BUDGET = (window.innerWidth < 768 ? 110 : 260) * 1e6;   /* entpackte Bytes im Speicher */
+  var cache = new Map(), bytes = 0, busy = {}, bad = {}, queue = [], running = 0, seqs = {};
+  function url(s, i) { var n = String(i); while (n.length < s.pad) n = '0' + n; return s.pre + n + s.ext; }
+  function pump() {
+    while (running < 3 && queue.length) (function (u) {
+      if (cache.has(u) || busy[u] || bad[u]) return;
+      busy[u] = true; running++;
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) { return createImageBitmap(b); })
+        .then(function (bm) {
+          cache.set(u, bm); bytes += bm.width * bm.height * 4;
+          var it = cache.keys();
+          while (bytes > BUDGET && cache.size > 4) {
+            var k = it.next().value, old = cache.get(k);
+            cache.delete(k); bytes -= old.width * old.height * 4; old.close();
+          }
+        })
+        .catch(function () { bad[u] = true; })
+        .then(function () { delete busy[u]; running--; pump(); });
+    })(queue.shift());
+  }
+  function touch(u) { var v = cache.get(u); if (v) { cache.delete(u); cache.set(u, v); } return v; }
+  P.drawImage = function (img) {
+    var m;
+    /* Bild nicht geladen: ueberspringen statt abstuerzen (sonst friert die Animation ein) und einmal neu laden */
+    if (img instanceof HTMLImageElement && img.complete && !img.naturalWidth) {
+      if (img.src && !img.fluessigRetry) { img.fluessigRetry = true; var again = img.src; setTimeout(function () { img.src = again; }, 1500); }
+      return;
+    }
+    if (img instanceof HTMLImageElement && img.naturalWidth >= 480 && (m = RE.exec(img.currentSrc || img.src))) {
+      var key = m[1] + '|' + m[3], s = seqs[key] || (seqs[key] = { pre: m[1], ext: m[3], pad: m[2].length, last: -1, dir: 1 });
+      var i = +m[2];
+      if (i !== s.last) {
+        if (s.last >= 0) s.dir = i > s.last ? 1 : -1;
+        s.last = i;
+        var want = [i];
+        for (var k = 1; k <= 18; k++) if (i + s.dir * k >= 0) want.push(i + s.dir * k);
+        for (k = 1; k <= 4; k++) if (i - s.dir * k >= 0) want.push(i - s.dir * k);
+        queue = want.map(function (x) { return url(s, x); });
+        pump();
+      }
+      var bm = touch(url(s, i));
+      for (var d = 1; !bm && d <= 3; d++) bm = touch(url(s, i - s.dir * d)) || touch(url(s, i + s.dir * d));
+      if (bm && bm.width === img.naturalWidth) {
+        var a = Array.prototype.slice.call(arguments); a[0] = bm;
+        return draw.apply(this, a);
+      }
+    }
+    return draw.apply(this, arguments);
+  };
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Garten und Hausservice in Minden | Lukas Schulz</title>
+<meta name="description" content="Rasen, Hecken, Bäume, Pflaster, Zäune und Hausmeisterservice im Kreis Minden. Alles aus einer Hand. Angebot kostenlos: 0176 646 18866.">
+<link rel="icon" href="bilder/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@600&family=Nunito+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+html{overflow-x:clip}
+:root{--gruen:#193C17;--blatt:#3E7A34;--hell:#D6EAD5;--creme:#FBF9F3;--holz:#4A302D;--sonne:#F2C14E}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;background:var(--creme);color:#1d2a1b;line-height:1.65;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque','Nunito Sans',sans-serif;line-height:1.08;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+section.block{padding:clamp(4rem,9vw,7.5rem) 0}
+h2.gross{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:800;max-width:18ch}
+.lead{font-size:1.15rem;max-width:40rem;margin:1.2rem 0 0}
+#header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s}
+#header.scrolled,#header.offen{background:rgba(25,60,23,.97);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#header .inner{height:5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#header .logo img{height:58px;width:auto}
+#header nav{display:flex;gap:1.6rem;font-weight:700}#header nav a{text-decoration:none}#header nav a:hover{color:var(--sonne)}
+#menuBtn{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+@media(max-width:899px){#header nav{display:none;position:absolute;left:0;right:0;top:5rem;background:var(--gruen);flex-direction:column;padding:1rem 1.5rem;gap:.8rem}#header.offen nav{display:flex}#menuBtn{display:block}#header .telnum{display:none}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:800;border:0;border-radius:999px;padding:.85rem 1.5rem;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:scale(.94)}
+.btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .55s}
+.btn:hover::after{left:130%}
+.btn-s{background:var(--sonne);color:var(--gruen)}.btn-g{background:var(--gruen);color:#fff}.btn-o{border:2px solid rgba(255,255,255,.65);color:#fff}
+#ablauf{position:relative;height:520vh;background:#0d210c}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#scene,#scenePoster{position:absolute;inset:0;width:100%;height:100%}#scenePoster{object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(13,33,12,.92),rgba(13,33,12,.25) 55%,transparent 75%),linear-gradient(to bottom,rgba(13,33,12,.6),transparent 22%)}
+#steps{position:absolute;left:clamp(1.1rem,5vw,5rem);right:clamp(1.1rem,5vw,5rem);bottom:clamp(3.2rem,11vh,7rem);color:#fff;max-width:56rem}
+.step{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step .big{margin:0;font-weight:800;font-size:clamp(1.8rem,4.8vw,4.2rem);text-shadow:0 2px 28px rgba(0,0,0,.5)}
+.step .big em{font-style:normal;color:var(--sonne)}
+.step p{max-width:38rem;font-size:clamp(1rem,1.3vw,1.2rem);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.hint{position:absolute;right:clamp(1.1rem,5vw,5rem);bottom:2rem;color:#fff;font-weight:700;font-size:.85rem}
+@media(max-width:700px){.hint,.dots{display:none}}
+.dots{position:absolute;right:1.2rem;top:50%;display:flex;flex-direction:column;gap:.7rem}.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.45);transition:height .3s}.dots i.on{height:28px;background:var(--sonne)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.15)}#sceneBar{height:100%;width:0;background:var(--sonne)}
+.band{background:var(--gruen);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:2}
+.band div{display:inline-block;animation:lauf 36s linear infinite;font-weight:800;font-size:1.1rem}.band span{margin:0 1.4rem}.band span::after{content:'✿';margin-left:2.8rem;color:var(--sonne)}
+.band.still div{animation-play-state:paused}
+@keyframes lauf{to{transform:translateX(-50%)}}
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,1.2,.4,1)}
+.js .reveal.from-left{transform:translateX(-60px)}.js .reveal.from-right{transform:translateX(60px)}
+.js .reveal.in{opacity:1;transform:none}
+.ink .w{opacity:.18;transition:opacity .25s,color .25s}.ink .w.an{opacity:1}
+.kacheln{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));margin-top:3rem}
+.kachel{perspective:900px}.k-in{height:100%;background:#fff;border-radius:1.4rem;padding:1.8rem;border:2px solid var(--hell);box-shadow:0 18px 36px -26px rgba(25,60,23,.5);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.kachel:hover .k-in,.kachel:active .k-in{transform:translateY(-8px) rotateX(5deg) rotate(-1deg);box-shadow:0 34px 44px -26px rgba(25,60,23,.55)}
+.k-icon{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:1.1rem;background:var(--hell);color:var(--gruen);transition:transform .45s cubic-bezier(.3,2,.5,1),background .3s}.k-icon svg{width:2.7rem}
+.kachel:hover .k-icon{transform:rotate(-10deg) scale(1.1);background:var(--sonne)}
+.kachel h3{font-size:1.5rem;margin:1.1rem 0 .8rem}.kachel ul{list-style:none;margin:0;padding:0}
+.chip{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:.7rem;padding:.3rem .4rem;cursor:pointer;color:inherit;transition:background .2s}
+.chip:hover{background:var(--hell)}.chip[aria-pressed=true]{background:var(--gruen);color:#fff}
+.bul{flex:none;display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--blatt);color:#fff;font-weight:800;line-height:1}
+.js .bul{transform:scale(0);transition:transform .4s cubic-bezier(.3,2.4,.5,1) calc(var(--i)*110ms + .25s)}.js .in .bul{transform:scale(1)}
+.wand{display:grid;gap:2.6rem 2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:start;margin-top:3.5rem}
+.abzug{margin:0}.karte{position:relative;background:#fff;padding:.7rem .7rem .4rem;box-shadow:0 22px 40px -24px rgba(0,0,0,.5);transform:rotate(var(--t));transition:transform .4s cubic-bezier(.3,1.7,.5,1),box-shadow .4s}
+.karte:hover,.karte:active{transform:rotate(0) scale(1.03);box-shadow:0 34px 50px -24px rgba(0,0,0,.55);z-index:3}
+.karte img{width:100%;height:auto;cursor:zoom-in}.karte figcaption{font-family:'Caveat',cursive;font-size:1.45rem;text-align:center;padding:.4rem 0 .1rem;line-height:1.2}
+.tape{position:absolute;top:-13px;left:50%;width:6.5rem;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(242,193,78,.7);z-index:2}
+.sticker{position:absolute;right:-12px;bottom:-22px;width:7rem;height:7rem;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15;padding:.6rem;background:var(--sonne);color:var(--gruen);transform:rotate(12deg);box-shadow:0 10px 20px rgba(0,0,0,.25);z-index:3;font-size:.95rem}
+.sticker.g{background:var(--gruen);color:#fff}
+.vns{display:grid;gap:2.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));margin-top:3rem;align-items:start}
+.vn{margin:0}.vn-box{position:relative;border-radius:1.2rem;overflow:hidden;--p:50%}.vn-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.vn-box .vorher{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.griff{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff}.griff::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.8rem;height:2.8rem;border-radius:50%;background:var(--sonne);color:var(--gruen);display:grid;place-items:center;font-weight:900}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.lab{position:absolute;top:.8rem;background:rgba(25,60,23,.85);color:#fff;font-weight:800;font-size:.8rem;padding:.25rem .7rem;border-radius:9px}.lab.l{left:.8rem}.lab.r{right:.8rem}
+.vn figcaption{font-family:'Caveat',cursive;font-size:1.6rem;text-align:center;margin-top:.5rem}
+.zwei{display:grid;gap:3.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:center}
+.rolle{background:#fff;border-radius:1rem;margin-top:1rem;overflow:hidden;border-left:10px solid var(--blatt)}
+.rolle summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.15rem 1.4rem;font-weight:800;font-size:1.1rem}.rolle summary::-webkit-details-marker{display:none}
+.plus{font-size:1.6rem;line-height:1;transition:transform .35s}.rolle[open] .plus{transform:rotate(135deg)}
+.bahn{background:repeating-linear-gradient(90deg,#3E7A34 0 14px,#387030 14px 28px);color:#fff;font-weight:600}.bahn p{margin:0;padding:1.1rem 1.4rem}
+.rolle[open] .bahn{animation:ausrollen .75s cubic-bezier(.3,.8,.3,1)}
+@keyframes ausrollen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+input.f,textarea.f{width:100%;font:inherit;border:2px solid var(--hell);border-radius:.8rem;padding:.75rem 1rem;margin-top:.35rem;background:#fff}
+input.f:focus,textarea.f:focus{outline:3px solid var(--sonne)}
+#zettel{position:fixed;left:1rem;bottom:1rem;z-index:40;transform:translateY(140%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.7,.5,1),visibility .45s}#zettel.da{transform:none;visibility:visible}
+#wahl{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}#wahl span{background:var(--hell);border-radius:9px;padding:.2rem .8rem;font-weight:700;font-size:.9rem}
+footer{background:#0d210c;color:#cfe0cd;padding:2.5rem 0;font-size:.9rem}footer button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}
+dialog{border:0;border-radius:1.2rem;max-width:min(46rem,92vw);max-height:85vh;padding:2rem}dialog::backdrop{background:rgba(13,33,12,.85)}dialog h3{font-size:1.05rem;margin-top:1.2rem}
+#gross{padding:0;background:none;max-width:94vw}#gross img{max-width:94vw;max-height:88vh;width:auto;height:auto}
+@media(max-width:700px){.js .reveal.from-left,.js .reveal.from-right{transform:translateY(40px)}.js .reveal.from-left.in,.js .reveal.from-right.in{transform:none}#header .logo img{height:48px}#header .btn{padding:.6rem 1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ablauf{height:auto}.stage{position:relative}.band div,.rolle[open] .bahn{animation:none}.js .reveal,.js .reveal.from-left,.js .reveal.from-right{opacity:1;transform:none;transition:none}.js .bul{transform:none;transition:none}.ink .w{opacity:1}.hint{display:none}}
+</style></head><body>
+<div id="lade" role="status" aria-live="polite">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="erde" d="M20 100h80"/>
+    <path class="stiel" pathLength="1" d="M60 100C60 80 58 66 60 40"/>
+    <path class="blatt b1" d="M59 78C40 80 32 68 32 58c16-2 27 6 27 20z"/>
+    <path class="blatt b2" d="M60 62c18 1 27-11 27-22-17-1-28 8-27 22z"/>
+    <path class="blatt b3" d="M60 40c-12-6-13-20 0-30 13 10 12 24 0 30z"/>
+  </svg>
+  <div class="balken"><i></i></div>
+  <p>Ihr Garten wird vorbereitet <b>0 %</b></p>
+</div>
+<noscript><style>#lade{display:none}</style></noscript>
+<style>
+#lade{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:#193C17;color:#fff;font-family:system-ui,sans-serif;transition:opacity .6s,visibility .6s}
+#lade.weg{opacity:0;visibility:hidden}
+#lade svg{width:9rem;height:9rem;fill:none;stroke:#9BD07A;stroke-width:5;stroke-linecap:round}
+#lade .erde{stroke:#C9A36B}
+#lade .stiel{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+#lade .blatt{fill:#9BD07A;stroke:none;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box}
+#lade .b1{transform-origin:100% 100%}#lade .b2{transform-origin:0 100%}#lade .b3{transform-origin:50% 100%}
+#lade.s1 .b1,#lade.s2 .b2,#lade.s3 .b3{transform:scale(1)}
+#lade .balken{width:min(16rem,60vw);height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+#lade .balken i{display:block;height:100%;width:100%;background:#F2C14E;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .2s}
+#lade p{margin:0;font-weight:600}#lade b{display:inline-block;min-width:3.4em;text-align:right}
+@media(prefers-reduced-motion:reduce){#lade,#lade *{transition:none!important}}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('lade'), n=0, fertig=false;
+  document.documentElement.style.overflow='hidden';
+  function weg(){ if(fertig)return; fertig=true; document.documentElement.style.overflow=''; el.classList.add('weg'); setTimeout(function(){el.remove()},800); }
+  window.ladeSchritt=function(alle){
+    var p=Math.min(1,++n/alle); if(fertig)return;
+    el.style.setProperty('--p',p); el.querySelector('b').textContent=Math.round(p*100)+' %';
+    if(p>.3)el.classList.add('s1'); if(p>.6)el.classList.add('s2'); if(p>.85)el.classList.add('s3');
+    if(p>=1)setTimeout(weg,350);
+  };
+  setTimeout(weg,25000);   /* Sicherung bei sehr langsamem Netz: nie ewig warten */
+})();
+</script>
+<header id="header"><div class="wrap inner">
+<a href="#start" class="logo"><img src="bilder/logo-weiss.png" alt="Garten und Hausservice Lukas Schulz"></a>
+<nav id="nav"><a href="#leistungen">Leistungen</a><a href="#arbeiten">Vorher und nachher</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+<div style="display:flex;gap:.6rem;align-items:center"><a class="btn btn-s" href="tel:+4917664618866" aria-label="Anrufen: 0176 646 18866">✆ <span class="telnum">0176 646 18866</span></a><button id="menuBtn" aria-label="Menü" aria-expanded="false">☰</button></div></div></header>
+<main id="start">
+<section id="ablauf" aria-label="Gartenservice in Minden"><div class="stage">
+<canvas id="scene" role="img" aria-label="Animation: Rasen wird gemäht, Hecke wird geschnitten"></canvas>
+<img id="scenePoster" src="https://simibuild.github.io/jeromin-gartenbau-entwurf/bilder-frames/d/000.webp" alt="" aria-hidden="true"><div class="shade"></div>
+<div id="steps">
+<div class="step on"><h1 class="big">Rasen kahl, Hecke zu hoch? <em>Garten und Hausservice in Minden</em></h1><p>Ich kümmere mich rund um Ihr Grundstück, mit Freude und Leidenschaft. Alles aus einer Hand.</p><div class="btns"><a class="btn btn-s" href="tel:+4917664618866">Jetzt anrufen</a><a class="btn btn-o" href="#kontakt">Kostenloses Angebot</a></div></div>
+<div class="step"><h2 class="big">Rasen gemäht. <em>Neuer Haarschnitt für die Hecke.</em></h2><p>Ob Sie neuen Rasen haben wollen oder Ihre Hecken eine neue Frisur brauchen.</p><div class="btns"><a class="btn btn-s" href="#leistungen">Leistungen ansehen</a></div></div>
+<div class="step"><h2 class="big">Service rund ums Haus. <em>Alles aus einer Hand.</em></h2><p>Gerne mache ich Ihnen kostenlos ein Angebot.</p><div class="btns"><a class="btn btn-s" href="tel:+4917664618866">0176 646 18866</a><a class="btn btn-o" href="#kontakt">Anfrage senden</a></div></div>
+</div><div class="hint" id="hint">Scrollen ↓</div><div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div class="bar"><div id="sceneBar"></div></div></div></section>
+<div class="band" aria-hidden="true"><div><span>Rollrasen legen</span><span>Rasen einsäen</span><span>Bäume pflanzen</span><span>Baumverschnitt</span><span>Hecken pflanzen</span><span>Hecken schneiden</span><span>Pflasterarbeiten</span><span>Terrassenplatten oder Dielen verlegen</span><span>Zäune, Tore und Geländer aufbauen</span><span>Zäune schleifen und lackieren</span><span>Objektbetreuung</span><span>Hausmeisterservice</span><span>Rollrasen legen</span><span>Rasen einsäen</span><span>Bäume pflanzen</span><span>Baumverschnitt</span><span>Hecken pflanzen</span><span>Hecken schneiden</span><span>Pflasterarbeiten</span><span>Terrassenplatten oder Dielen verlegen</span><span>Zäune, Tore und Geländer aufbauen</span><span>Zäune schleifen und lackieren</span><span>Objektbetreuung</span><span>Hausmeisterservice</span></div></div>
+
+<section id="leistungen" class="block"><div class="wrap"><h2 class="gross" data-ink>Was soll ich für Sie erledigen?</h2><p class="lead">Tippen Sie an, was bei Ihnen ansteht. Ihre Auswahl landet direkt in der Anfrage.</p><div class="kacheln"><article class="kachel reveal from-left"><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h36M12 40c0-9-2-14-6-18M20 40c0-14 1-22 5-30M28 40c0-10 3-17 9-21M36 40c0-6 2-9 6-11"/></svg></span><h3>Rasen</h3><ul><li><button type="button" class="chip" data-l="Rollrasen legen" aria-pressed="false"><span class="bul" style="--i:0">+</span>Rollrasen legen</button></li><li><button type="button" class="chip" data-l="Rasen einsäen" aria-pressed="false"><span class="bul" style="--i:1">+</span>Rasen einsäen</button></li><li><button type="button" class="chip" data-l="Rasen mähen" aria-pressed="false"><span class="bul" style="--i:2">+</span>Rasen mähen</button></li><li><button type="button" class="chip" data-l="Rasenflächen erneuern" aria-pressed="false"><span class="bul" style="--i:3">+</span>Rasenflächen erneuern</button></li></ul></div></article><article class="kachel reveal "><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V28M24 36l-6-5M24 33l7-6"/><path d="M24 4c-7 0-11 5-10 10-6 1-8 10-1 13 3 2 7 2 11 1 4 1 8 1 11-1 7-3 5-12-1-13 1-5-3-10-10-10z"/></svg></span><h3>Bäume</h3><ul><li><button type="button" class="chip" data-l="Bäume pflanzen" aria-pressed="false"><span class="bul" style="--i:0">+</span>Bäume pflanzen</button></li><li><button type="button" class="chip" data-l="Baumverschnitt" aria-pressed="false"><span class="bul" style="--i:1">+</span>Baumverschnitt</button></li><li><button type="button" class="chip" data-l="Baumpflege" aria-pressed="false"><span class="bul" style="--i:2">+</span>Baumpflege</button></li><li><button type="button" class="chip" data-l="Baumfällarbeiten" aria-pressed="false"><span class="bul" style="--i:3">+</span>Baumfällarbeiten</button></li><li><button type="button" class="chip" data-l="Wurzelfräsen" aria-pressed="false"><span class="bul" style="--i:4">+</span>Wurzelfräsen</button></li></ul></div></article><article class="kachel reveal from-right"><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l24 22M40 8L16 30"/><circle cx="12" cy="36" r="6"/><circle cx="36" cy="36" r="6"/></svg></span><h3>Hecken und Beete</h3><ul><li><button type="button" class="chip" data-l="Hecken pflanzen" aria-pressed="false"><span class="bul" style="--i:0">+</span>Hecken pflanzen</button></li><li><button type="button" class="chip" data-l="Hecken schneiden" aria-pressed="false"><span class="bul" style="--i:1">+</span>Hecken schneiden</button></li><li><button type="button" class="chip" data-l="Hecken und Sträucher entfernen" aria-pressed="false"><span class="bul" style="--i:2">+</span>Hecken und Sträucher entfernen</button></li><li><button type="button" class="chip" data-l="Beete anlegen oder auffüllen" aria-pressed="false"><span class="bul" style="--i:3">+</span>Beete anlegen oder auffüllen</button></li><li><button type="button" class="chip" data-l="Beetpflege" aria-pressed="false"><span class="bul" style="--i:4">+</span>Beetpflege</button></li><li><button type="button" class="chip" data-l="Unkraut entfernen" aria-pressed="false"><span class="bul" style="--i:5">+</span>Unkraut entfernen</button></li></ul></div></article><article class="kachel reveal from-left"><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h40v26H4zM4 27h40M18 14v13M32 14v13M11 27v13M25 27v13M39 27v13"/></svg></span><h3>Pflaster und Erde</h3><ul><li><button type="button" class="chip" data-l="Pflasterarbeiten" aria-pressed="false"><span class="bul" style="--i:0">+</span>Pflasterarbeiten</button></li><li><button type="button" class="chip" data-l="Terrassenplatten oder Dielen verlegen" aria-pressed="false"><span class="bul" style="--i:1">+</span>Terrassenplatten oder Dielen verlegen</button></li><li><button type="button" class="chip" data-l="Kleinere Bagger und Erdarbeiten" aria-pressed="false"><span class="bul" style="--i:2">+</span>Kleinere Bagger und Erdarbeiten</button></li></ul></div></article><article class="kachel reveal "><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 42V12l4-6 4 6v30M30 42V12l4-6 4 6v30M4 18h40M4 32h40"/></svg></span><h3>Zäune und Reparaturen</h3><ul><li><button type="button" class="chip" data-l="Zäune, Tore und Geländer aufbauen" aria-pressed="false"><span class="bul" style="--i:0">+</span>Zäune, Tore und Geländer aufbauen</button></li><li><button type="button" class="chip" data-l="Zäune schleifen und lackieren" aria-pressed="false"><span class="bul" style="--i:1">+</span>Zäune schleifen und lackieren</button></li><li><button type="button" class="chip" data-l="Reparaturarbeiten" aria-pressed="false"><span class="bul" style="--i:2">+</span>Reparaturarbeiten</button></li><li><button type="button" class="chip" data-l="Schweiß und Lötarbeiten" aria-pressed="false"><span class="bul" style="--i:3">+</span>Schweiß und Lötarbeiten</button></li></ul></div></article><article class="kachel reveal from-right"><div class="k-in"><span class="k-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22L24 7l18 15M11 19v23h26V19M20 42V29h8v13"/></svg></span><h3>Rund ums Haus</h3><ul><li><button type="button" class="chip" data-l="Objektbetreuung" aria-pressed="false"><span class="bul" style="--i:0">+</span>Objektbetreuung</button></li><li><button type="button" class="chip" data-l="Hausmeisterservice" aria-pressed="false"><span class="bul" style="--i:1">+</span>Hausmeisterservice</button></li><li><button type="button" class="chip" data-l="Grabpflege" aria-pressed="false"><span class="bul" style="--i:2">+</span>Grabpflege</button></li></ul></div></article></div></div></section>
+
+<section id="arbeiten" class="block" style="background:var(--hell)"><div class="wrap"><h2 class="gross" data-ink>Ziehen Sie den Regler und sehen Sie den Unterschied</h2><div class="vns">
+<figure class="vn reveal"><div class="vn-box" style="aspect-ratio:1600/1157"><img src="bilder/nach1.jpg" alt="Nachher: Thujahecke hinter der Gartenschaukel" loading="lazy"><img src="bilder/vor1.jpg" alt="Vorher: Thujahecke hinter der Gartenschaukel" loading="lazy" class="vorher"><span class="lab l">Vorher</span><span class="lab r">Nachher</span><i class="griff"></i><input type="range" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen: Hecke in Form"></div><figcaption>Hecke in Form</figcaption></figure>
+<figure class="vn reveal"><div class="vn-box" style="aspect-ratio:1600/1163"><img src="bilder/nach2.jpg" alt="Nachher: Garten mit gepflastertem Weg" loading="lazy"><img src="bilder/vor2.jpg" alt="Vorher: Garten mit gepflastertem Weg" loading="lazy" class="vorher"><span class="lab l">Vorher</span><span class="lab r">Nachher</span><i class="griff"></i><input type="range" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen: Neuer Rasen"></div><figcaption>Neuer Rasen</figcaption></figure>
+<figure class="vn reveal"><div class="vn-box" style="aspect-ratio:1600/1044"><img src="bilder/boden-nach.jpg" alt="Nachher: Bodenbelag aus Platten" loading="lazy"><img src="bilder/boden-vor.jpg" alt="Vorher: Bodenbelag aus Platten" loading="lazy" class="vorher"><span class="lab l">Vorher</span><span class="lab r">Nachher</span><i class="griff"></i><input type="range" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen: Neue Platten"></div><figcaption>Neue Platten</figcaption></figure>
+</div></div></section>
+
+<section class="block"><div class="wrap"><h2 class="gross" data-ink>Aus meinen bisherigen Projekten</h2><div class="wand">
+<figure class="abzug reveal from-left" style="--t:-2deg"><div class="karte"><span class="tape"></span><img src="bilder/titel.jpg" alt="Gartenanlage mit Formgehölzen und Rindenmulch" width="1600" height="898" loading="lazy" class="zoom" ><figcaption>Vorgarten mit Formschnitt</figcaption><span class="sticker ">Angebot kostenlos</span></div></figure>
+<figure class="abzug reveal " style="--t:2deg"><div class="karte"><span class="tape"></span><img src="bilder/kugeln.jpg" alt="Rund geschnittene Sträucher an einer Einfahrt" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Kugeln in Reihe</figcaption></div></figure>
+<figure class="abzug reveal from-right" style="--t:-1.5deg"><div class="karte"><span class="tape"></span><img src="bilder/rollrasen.jpg" alt="Frisch verlegte Rollrasenbahnen" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Rollrasen Bahn für Bahn</figcaption></div></figure>
+<figure class="abzug reveal from-left" style="--t:1.5deg"><div class="karte"><span class="tape"></span><img src="bilder/rasenkante.jpg" alt="Neuer Rasen mit geschwungener Steinkante" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Rasen mit Steinkante</figcaption></div></figure>
+<figure class="abzug reveal " style="--t:-2deg"><div class="karte"><span class="tape"></span><img src="bilder/formschnitt.jpg" alt="Geschnittene Buchshecke an einem Kiesweg" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Formschnitt am Kiesweg</figcaption></div></figure>
+<figure class="abzug reveal from-right" style="--t:2deg"><div class="karte"><span class="tape"></span><img src="bilder/hecken.jpg" alt="Geschnittene Hecken am Haus" width="1216" height="1600" loading="lazy" class="zoom" ><figcaption>Gerade Kanten</figcaption></div></figure>
+<figure class="abzug reveal from-left" style="--t:-1deg"><div class="karte"><span class="tape"></span><img src="bilder/pflaster.jpg" alt="Gepflasterter Weg am Haus mit Leuchten" width="1145" height="1600" loading="lazy" class="zoom" ><figcaption>Pflaster am Haus</figcaption></div></figure>
+<figure class="abzug reveal " style="--t:2deg"><div class="karte"><span class="tape"></span><img src="bilder/zaun.jpg" alt="Neu aufgebauter Metallzaun" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Neuer Zaun</figcaption></div></figure>
+<figure class="abzug reveal from-right" style="--t:-2deg"><div class="karte"><span class="tape"></span><img src="bilder/zaunbau.jpg" alt="Zaunpfosten mit Wasserwaage beim Aufbau" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Genau im Lot</figcaption><span class="sticker g">Zäune, Tore, Geländer</span></div></figure>
+<figure class="abzug reveal from-left" style="--t:1.5deg"><div class="karte"><span class="tape"></span><img src="bilder/vorgarten.jpg" alt="Vorgarten mit Rasen und Rindenmulch" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Rasen und Mulch</figcaption></div></figure>
+<figure class="abzug reveal " style="--t:-1.5deg"><div class="karte"><span class="tape"></span><img src="bilder/steinwand.jpg" alt="Gabionenwand mit Hecke und Kiesstreifen" width="1217" height="1600" loading="lazy" class="zoom" ><figcaption>Steinkörbe und Hecke</figcaption></div></figure>
+<figure class="abzug reveal from-right" style="--t:2deg"><div class="karte"><span class="tape"></span><img src="bilder/luft.jpg" alt="Garten mit Hecken und Rasen von oben" width="1600" height="340" loading="lazy" class="zoom" ><figcaption>Von oben gesehen</figcaption></div></figure>
+</div></div></section>
+
+<section id="ueber" class="block" style="background:var(--hell)"><div class="wrap zwei">
+<figure class="abzug reveal from-left" style="--t:-2deg"><div class="karte"><span class="tape"></span><img src="bilder/lukas.jpg" alt="Lukas Schulz vor dem Firmenwagen" width="1600" height="1600" loading="lazy" class="zoom" ><figcaption>Lukas Schulz</figcaption><span class="sticker ">Aus dem Kreis Minden</span></div></figure>
+<div class="reveal from-right"><h2 class="gross" data-ink>Ich bin Lukas Schulz. Ich packe bei Ihnen an.</h2><p class="lead">Ich bin Ihr Garten und Hausservice aus dem Kreis Minden. Ob neuer Rasen, neue Bäume, ein Heckenschnitt oder jemand, der sich kümmert, pflastert, Gräber pflegt und Rasen mäht: Die Arbeiten erledige ich mit Freude und Leidenschaft.</p><p class="lead">Alle Projekte gehe ich mit Zuverlässigkeit und Fachkenntnis an. Die Zufriedenheit meiner Kunden ist für mich Nummer eins.</p><p style="margin-top:2rem"><a class="btn btn-g" href="tel:+4917664618866">Mit mir sprechen</a></p></div></div></section>
+
+<section class="block"><div class="wrap" style="max-width:52rem"><h2 class="gross" data-ink>Häufige Fragen</h2><details class="rolle reveal"><summary>Welche Arbeiten übernehmen Sie?<span class="plus">+</span></summary><div class="bahn"><p>Rasen, Bäume, Hecken und Beete, Pflasterarbeiten, Zäune und Reparaturen. Dazu Objektbetreuung, Hausmeisterservice und Grabpflege.</p></div></details><details class="rolle reveal"><summary>Wo sind Sie im Einsatz?<span class="plus">+</span></summary><div class="bahn"><p>Ich bin ein Garten und Hausservice aus dem Kreis Minden und kümmere mich um alles rund um Ihr Grundstück.</p></div></details><details class="rolle reveal"><summary>Was kostet ein Angebot?<span class="plus">+</span></summary><div class="bahn"><p>Das Angebot mache ich Ihnen gerne kostenlos.</p></div></details><details class="rolle reveal"><summary>Wann erreiche ich Sie?<span class="plus">+</span></summary><div class="bahn"><p>Montag bis Freitag von 8 bis 16 Uhr. Telefonisch unter 0176 646 18866. E-Mails beantworte ich schnellstmöglich.</p></div></details><details class="rolle reveal"><summary>Übernehmen Sie auch kleinere Erdarbeiten?<span class="plus">+</span></summary><div class="bahn"><p>Ja. Kleinere Bagger und Erdarbeiten gehören zu meinen Leistungen.</p></div></details></div></section>
+
+<section id="kontakt" class="block" style="background:var(--gruen);color:#fff"><div class="wrap zwei"><div class="reveal from-left"><h2 class="gross" data-ink>Interesse geweckt? Lassen Sie uns sprechen.</h2><p class="lead">Am Telefon berate ich Sie gern persönlich. E-Mails beantworte ich schnellstmöglich.</p>
+<p class="lead"><a href="tel:+4917664618866"><b>0176 646 18866</b></a><br><a href="mailto:garten_hausservice@web.de">garten_hausservice@web.de</a><br>Haldenweg 4, 32429 Minden<br>Montag bis Freitag, 8 bis 16 Uhr</p>
+<p class="btns" style="margin-top:2rem"><a class="btn btn-s" href="tel:+4917664618866">Anrufen</a><a class="btn btn-o" href="https://wa.me/4917664618866" target="_blank" rel="noopener">WhatsApp</a></p></div>
+<form id="form" class="reveal from-right" style="background:var(--creme);color:#1d2a1b;border-radius:1.4rem;padding:1.8rem"><div id="wahl"></div>
+<label>Name<input class="f" name="name" required></label><p><label>Telefon oder E-Mail<input class="f" name="kontakt" required></label></p><p><label>Was ist zu tun?<textarea class="f" name="nachricht" rows="4"></textarea></label></p>
+<button class="btn btn-g" style="width:100%">Anfrage senden</button><p style="font-size:.8rem;margin:.8rem 0 0">Mit dem Absenden öffnet sich Ihr E-Mail-Programm.</p></form></div></section>
+</main>
+<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between"><span>Garten und Hausservice Schulz</span><span><button data-open="impressum">Impressum</button> <button data-open="datenschutz">Datenschutz</button></span><span>Unverbindlicher Entwurf</span></div></footer>
+<a id="zettel" class="btn btn-s" href="#kontakt"></a>
+<dialog id="impressum"><h2>Impressum</h2><p>Garten und Hausservice Schulz<br>Lukas Schulz<br>Haldenweg 4<br>32429 Minden</p><p>Telefon: 0176 646 18866<br>E-Mail: garten_hausservice@web.de</p><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE-335/5216/2874</p><p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p><p><button class="btn btn-g" data-close>Schließen</button></p></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2><h3>1. Datenschutz auf einen Blick</h3><h3>Allgemeine Hinweise</h3><p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklärung.</p><h3>Datenerfassung auf unserer Website</h3><p>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</p><p>Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.</p><p>Wie erfassen wir Ihre Daten?</p><p>Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie in ein Kontaktformular eingeben.</p><p>Andere Daten werden automatisch beim Besuch der Website durch unsere IT-Systeme erfasst. Das sind vor allem technische Daten (z.B. Internetbrowser, Betriebssystem oder Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt automatisch, sobald Sie unsere Website betreten.</p><p>Wofür nutzen wir Ihre Daten?</p><p>Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der Website zu gewährleisten. Andere Daten können zur Analyse Ihres Nutzerverhaltens verwendet werden.</p><p>Welche Rechte haben Sie bezüglich Ihrer Daten?</p><p>Sie haben jederzeit das Recht unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen. Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden. Des Weiteren steht Ihnen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu.</p><h3>2. Allgemeine Hinweise und Pflichtinformationen</h3><h3>Datenschutz</h3><p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p><p>Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind Daten, mit denen Sie persönlich identifiziert werden können. Die vorliegende Datenschutzerklärung erläutert, welche Daten wir erheben und wofür wir sie nutzen. Sie erläutert auch, wie und zu welchem Zweck das geschieht.</p><p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p><h3>Hinweis zur verantwortlichen Stelle</h3><p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p><p>Garten- und Hausservice Schulz Lukas Schulz Haldenweg 4 32429 Minden</p><p>Telefon: 0176 64618866 E-Mail: garten_hausservice@web.de</p><p>Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z.B. Namen, E-Mail-Adressen o. Ä.) entscheidet.</p><h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3><p>Viele Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung jederzeit widerrufen. Dazu reicht eine formlose Mitteilung per E-Mail an uns. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.</p><h3>Beschwerderecht bei der zuständigen Aufsichtsbehörde</h3><p>Im Falle datenschutzrechtlicher Verstöße steht dem Betroffenen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu. Zuständige Aufsichtsbehörde in datenschutzrechtlichen Fragen ist der Landesdatenschutzbeauftragte des Bundeslandes, in dem unser Unternehmen seinen Sitz hat. Eine Liste der Datenschutzbeauftragten sowie deren Kontaktdaten können folgendem Link entnommen werden: https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html .</p><h3>Recht auf Datenübertragbarkeit</h3><p>Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erfüllung eines Vertrags automatisiert verarbeiten, an sich oder an einen Dritten in einem gängigen, maschinenlesbaren Format aushändigen zu lassen. Sofern Sie die direkte Übertragung der Daten an einen anderen Verantwortlichen verlangen, erfolgt dies nur, soweit es technisch machbar ist.</p><h3>SSL- bzw. TLS-Verschlüsselung</h3><p>Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Bestellungen oder Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL-bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von “http://” auf “https://” wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.</p><p>Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die Daten, die Sie an uns übermitteln, nicht von Dritten mitgelesen werden.</p><h3>Auskunft, Sperrung, Löschung</h3><p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden.</p><h3>Widerspruch gegen Werbe-Mails</h3><p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit widersprochen. Die Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-E-Mails, vor.</p><h3>3. Datenerfassung auf unserer Website</h3><h3>Cookies</h3><p>Die Internetseiten verwenden teilweise so genannte Cookies. Cookies richten auf Ihrem Rechner keinen Schaden an und enthalten keine Viren. Cookies dienen dazu, unser Angebot nutzerfreundlicher, effektiver und sicherer zu machen. Cookies sind kleine Textdateien, die auf Ihrem Rechner abgelegt werden und die Ihr Browser speichert.</p><p>Die meisten der von uns verwendeten Cookies sind so genannte “Session-Cookies”. Sie werden nach Ende Ihres Besuchs automatisch gelöscht. Andere Cookies bleiben auf Ihrem Endgerät gespeichert bis Sie diese löschen. Diese Cookies ermöglichen es uns, Ihren Browser beim nächsten Besuch wiederzuerkennen.</p><p>Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder generell ausschließen sowie das automatische Löschen der Cookies beim Schließen des Browser aktivieren. Bei der Deaktivierung von Cookies kann die Funktionalität dieser Website eingeschränkt sein.</p><p>Cookies, die zur Durchführung des elektronischen Kommunikationsvorgangs oder zur Bereitstellung bestimmter, von Ihnen erwünschter Funktionen (z.B. Warenkorbfunktion) erforderlich sind, werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO gespeichert. Der Websitebetreiber hat ein berechtigtes Interesse an der Speicherung von Cookies zur technisch fehlerfreien und optimierten Bereitstellung seiner Dienste. Soweit andere Cookies (z.B. Cookies zur Analyse Ihres Surfverhaltens) gespeichert werden, werden diese in dieser Datenschutzerklärung gesondert behandelt.</p><h3>Server-Log-Dateien</h3><p>Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:</p><p>Browsertyp und Browserversion</p><p>verwendetes Betriebssystem</p><p>Referrer URL</p><p>Hostname des zugreifenden Rechners</p><p>Uhrzeit der Serveranfrage</p><p>IP-Adresse</p><p>Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.</p><p>Grundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. f DSGVO, der die Verarbeitung von Daten zur Erfüllung eines Vertrags oder vorvertraglicher Maßnahmen gestattet.</p><h3>Kontaktformular</h3><p>Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p><p>Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt somit ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können diese Einwilligung jederzeit widerrufen. Dazu reicht eine formlose Mitteilung per E-Mail an uns. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitungsvorgänge bleibt vom Widerruf unberührt.</p><p>Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z.B. nach abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Bestimmungen – insbesondere Aufbewahrungsfristen – bleiben unberührt.</p><h3>4. Plugins und Tools</h3><h3>Google Web Fonts</h3><p>Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Web Fonts, die von Google bereitgestellt werden. Beim Aufruf einer Seite lädt Ihr Browser die benötigten Web Fonts in ihren Browsercache, um Texte und Schriftarten korrekt anzuzeigen.</p><p>Zu diesem Zweck muss der von Ihnen verwendete Browser Verbindung zu den Servern von Google aufnehmen. Hierdurch erlangt Google Kenntnis darüber, dass über Ihre IP-Adresse unsere Website aufgerufen wurde. Die Nutzung von Google Web Fonts erfolgt im Interesse einer einheitlichen und ansprechenden Darstellung unserer Online-Angebote. Dies stellt ein berechtigtes Interesse im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar.</p><p>Wenn Ihr Browser Web Fonts nicht unterstützt, wird eine Standardschrift von Ihrem Computer genutzt.</p><p>Weitere Informationen zu Google Web Fonts finden Sie unter https://developers.google.com/fonts/faq und in der Datenschutzerklärung von Google: https://www.google.com/policies/privacy/ .</p><p>Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von Google: https://www.google.de/intl/de/policies/privacy/ .</p><p><button class="btn btn-g" data-close>Schließen</button></p></dialog>
+<dialog id="gross" aria-label="Großansicht"><img alt=""></dialog>
+<script>
+/* ===== Scroll-Hero (Vorlage Rasen + Hecke, 291 Bilder) ===== */
+const $ = id => document.getElementById(id);
+const header = $('header');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const FRAMES = 291;
+const MOBILE = innerWidth < 768;
+const DIR = 'https://simibuild.github.io/jeromin-gartenbau-entwurf/bilder-frames/' + (MOBILE ? 'm' : 'd') + '/';
+if (MOBILE) { $('scenePoster').src = DIR + '000.webp'; $('scenePoster').style.objectPosition = '40% 50%'; }
+const canvas = $('scene'), ctx = canvas.getContext('2d', { alpha: false }), imgs = new Array(FRAMES);
+ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FOCUS = [[0, .38], [.3, .4], [.44, .22], [.83, .3], [1, .4]];
+function focusAt(p) {
+  for (let i = 1; i < FOCUS.length; i++) if (p <= FOCUS[i][0]) { const [p0, x0] = FOCUS[i - 1], [p1, x1] = FOCUS[i]; return x0 + (x1 - x0) * (p - p0) / (p1 - p0); }
+  return .5;
+}
+const ok = im => im && im.complete && im.naturalWidth;
+function load(i) {
+  if (imgs[i]) return imgs[i];
+  const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.src = DIR + String(i).padStart(3, '0') + '.webp';
+  im.onload = () => { if (im.decode) im.decode().catch(() => {}); schedule(); };
+  return imgs[i] = im;
+}
+function near(i, dir) { for (let d = 0; d < FRAMES; d++) { const k = i + dir * d; if (k >= 0 && k < FRAMES && ok(imgs[k])) return k; } return -1; }
+let cw = 0, ch = 0;
+function size() {
+  const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
+  cw = Math.round(r.width * dpr); ch = Math.round(r.height * dpr);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; ctx.imageSmoothingQuality = 'high'; }
+}
+/* Handy-Bilder: Ausschnitt x 200 bis 1300 (volle Höhe) aus dem 1912 px breiten Original, verkleinert auf 720 px Höhe */
+const FULL_W = 1912, CROP_X = 200, CROP_W = 1100;
+function put(im, fx, alpha) {
+  ctx.globalAlpha = alpha;
+  const iw = im.naturalWidth, ih = im.naturalHeight;
+  if (MOBILE) {
+    const sc = ch / ih, sw = cw / sc, k = iw / CROP_W;
+    if (sw <= iw) {
+      const sx = clamp(((FULL_W - sw / k) * fx - CROP_X) * k, 0, iw - sw);
+      ctx.drawImage(im, sx, 0, sw, ih, 0, 0, cw, ch);
+      return;
+    }
+  }
+  const sc = Math.max(cw / iw, ch / ih);
+  const w = iw * sc, h = ih * sc;
+  ctx.drawImage(im, -(w - cw) * fx, (ch - h) / 2, w, h);
+}
+function draw(pos, fx) {
+  const i = Math.floor(pos), a = pos - i;
+  let k0 = ok(imgs[i]) ? i : near(i, -1); if (k0 < 0) k0 = near(i, 1);
+  if (k0 < 0) return;
+  put(imgs[k0], fx, 1);
+  if (a > .01 && i + 1 < FRAMES && ok(imgs[i + 1]) && k0 === i) put(imgs[i + 1], fx, a);
+  ctx.globalAlpha = 1;
+  $('scenePoster').style.display = 'none';
+}
+(function preload() {
+  const order = [];
+  for (let i = 0; i < FRAMES; i += 6) order.push(i);
+  for (let i = 0; i < FRAMES; i += 2) if (i % 6) order.push(i);
+  const ERSTE = order.length, zaehl = () => window.ladeSchritt && ladeSchritt(ERSTE);   // erst jedes zweite Bild
+  for (let i = 1; i < FRAMES; i += 2) order.push(i);
+  let n = 0; const next = () => { if (n >= order.length) return; const im = load(order[n++]); const fertig = () => { zaehl(); next(); }; ok(im) ? fertig() : (im.addEventListener('load', fertig, { once: true }), im.addEventListener('error', fertig, { once: true })); };
+  for (let t = 0; t < 6; t++) next();
+})();
+const sec = $('ablauf'), steps = [...document.querySelectorAll('#steps .step')], dots = [...document.querySelectorAll('#dots i')];
+const STARTS = [0, .3, .62];
+let cur = 0, target = 0, smooth = 0, last = 0, raf = 0;
+function targetP() {
+  if (reduce) return 0;
+  const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+  return clamp(-r.top / total);
+}
+function frame(t) {
+  raf = 0;
+  const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+  smooth += (target - smooth) * (1 - Math.exp(-dt * 9));
+  if (Math.abs(target - smooth) < .00008) smooth = target;
+  const pos = smooth * (FRAMES - 1);
+  load(Math.round(pos)); load(Math.min(FRAMES - 1, Math.floor(pos) + 1));
+  draw(pos, MOBILE ? focusAt(smooth) : .5);
+  $('sceneBar').style.width = (smooth * 100) + '%';
+  $('hint').style.opacity = smooth > .04 ? 0 : .85;
+  let i = 0; STARTS.forEach((s, k) => { if (smooth >= s) i = k; });
+  if (i !== cur) { cur = i; steps.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }
+  if (smooth !== target) schedule();
+}
+function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
+addEventListener('scroll', () => { header.classList.toggle('scrolled', scrollY > 30); target = targetP(); schedule(); }, { passive: true });
+addEventListener('resize', () => { size(); target = targetP(); schedule(); });
+size(); header.classList.toggle('scrolled', scrollY > 30); target = smooth = targetP(); schedule();
+
+
+
+const rest=[...document.querySelectorAll('.reveal')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+rest.forEach(el=>io.observe(el));
+const inks=[...document.querySelectorAll('[data-ink]')].map(h=>{h.classList.add('ink');h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');return{h,w:[...h.children],n:0}});
+let tick=0;
+function lauf(){tick=0;
+  rest.forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().bottom<0)el.classList.add('in')});
+  const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+  inks.forEach(o=>{const t=o.h.getBoundingClientRect().top,p=end?1:Math.min(1,Math.max(0,(innerHeight*.92-t)/(innerHeight*.4)));const n=Math.round(p*o.w.length);if(n>o.n){o.w.slice(o.n,n).forEach(x=>x.classList.add('an'));o.n=n}})}
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(lauf)},{passive:true});lauf();
+new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('still',!e.isIntersecting))).observe(document.querySelector('.band'));
+document.querySelectorAll('.vn input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
+/* Merkzettel */
+const wahl=new Set(),zettel=document.getElementById('zettel');
+function zeige(){const n=wahl.size;zettel.classList.toggle('da',n>0);zettel.textContent='📋 '+n+' auf dem Zettel · anfragen';const w=document.getElementById('wahl');w.textContent='';wahl.forEach(t=>{const s=document.createElement('span');s.textContent=t;w.appendChild(s)})}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const t=c.dataset.l,an=!wahl.has(t);an?wahl.add(t):wahl.delete(t);c.setAttribute('aria-pressed',an);c.querySelector('.bul').textContent=an?'✓':'+';zeige()}));
+new IntersectionObserver(es=>es.forEach(e=>zettel.style.display=e.isIntersecting?'none':'')).observe(document.getElementById('kontakt'));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const b='Name: '+f.get('name')+'\nKontakt: '+f.get('kontakt')+'\nLeistungen: '+[...wahl].join(', ')+'\n\n'+f.get('nachricht');location.href='mailto:garten_hausservice@web.de?subject='+encodeURIComponent('Anfrage über die Webseite')+'&body='+encodeURIComponent(b)});
+const nb=document.getElementById('menuBtn');nb.addEventListener('click',()=>nb.setAttribute('aria-expanded',header.classList.toggle('offen')));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>header.classList.remove('offen')));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+const gross=document.getElementById('gross');document.querySelectorAll('img.zoom').forEach(i=>i.addEventListener('click',()=>{gross.firstElementChild.src=i.src;gross.firstElementChild.alt=i.alt;gross.showModal()}));gross.addEventListener('click',()=>gross.close());
+</script></body></html>
