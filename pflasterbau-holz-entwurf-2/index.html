@@ -285,7 +285,7 @@ tailwind.config = { theme: { extend: {
   <div class="seq-wrap" id="seqWrap">
     <div class="seq-stick">
       <canvas id="seqCanvas" role="img" aria-label="Luftbild: Auf einer Wiese wird eine Grube ausgehoben, ein Pool eingesetzt und mit Natursteinplatten umrandet"></canvas>
-      <noscript><img src="https://simibuild.github.io/pflasterbau-holz-entwurf/sequenz/d/243.jpg" alt="Fertige Außenanlage mit Terrasse aus Natursteinplatten und Pool" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
+      <noscript><img src="hd/d/161.webp" alt="Fertige Außenanlage mit Terrasse aus Natursteinplatten und Pool" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
       <div class="seq-shade"></div>
       <div class="seq-copy">
         <div class="max-w-6xl mx-auto px-5 w-full">
@@ -587,13 +587,13 @@ tailwind.config = { theme: { extend: {
   // Hero: 243 Einzelbilder aus drei Videos (Wiese, Aushub, Pool-Schale, fertiger Pool) werden beim Scrollen gezeichnet
   (function () {
     const HANDY = window.matchMedia('(max-width: 767px)').matches;
-    const N = HANDY ? 122 : 243;
+    const N = 161;
     const wrap = document.getElementById('seqWrap');
     const canvas = document.getElementById('seqCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const bar = document.getElementById('seqBar');
     const steps = [...document.querySelectorAll('#steps .step')];
-    const dir = window.matchMedia('(max-width: 767px)').matches ? 'sequenz/h/' : 'https://simibuild.github.io/pflasterbau-holz-entwurf/sequenz/d/';
+    const dir = window.matchMedia('(max-width: 767px)').matches ? 'hd/m/' : 'hd/d/';
     const frames = new Array(N);
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     let W = 0, H = 0, last = -1, target = 0, cur = 0, raf = null;
@@ -601,13 +601,13 @@ tailwind.config = { theme: { extend: {
     function load(i) {
       if (frames[i]) return frames[i];
       const im = new Image(); im.decoding = 'async';
-      im.src = dir + String(i + 1).padStart(3, '0') + '.jpg';
+      im.src = dir + String(i + 1).padStart(3, '0') + '.webp';
       frames[i] = im; return im;
     }
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, HANDY ? 3 : 2), r = canvas.getBoundingClientRect();
       W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
-      canvas.width = W; canvas.height = H; last = -1; draw(cur);
+      canvas.width = W; canvas.height = H; ctx.imageSmoothingQuality = 'high'; last = -1; draw(cur);
     }
     function nearest(i) {
       for (let d = 0; d < N; d++) {
@@ -645,8 +645,8 @@ tailwind.config = { theme: { extend: {
     function kick() { if (!raf) raf = requestAnimationFrame(loop); }
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', () => { resize(); kick(); });
-    const order = []; for (let i = 0; i < N; i += 2) order.push(i);
-    const ERSTE = order.length; for (let i = 1; i < N; i += 2) order.push(i);
+    const order = []; for (let i = 0; i < N; i += 3) order.push(i);
+    const ERSTE = order.length; for (let i = 0; i < N; i++) if (i % 3) order.push(i);
     let k = 0; const zaehl = () => { if (window.ladeSchritt) ladeSchritt(ERSTE); resize(); more(); };
     function more() {
       if (k >= N) return;
