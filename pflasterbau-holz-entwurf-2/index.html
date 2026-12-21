@@ -605,9 +605,9 @@ tailwind.config = { theme: { extend: {
       frames[i] = im; return im;
     }
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, HANDY ? 3 : 2), r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, HANDY ? 3 : 1.25), r = canvas.getBoundingClientRect();
       W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
-      canvas.width = W; canvas.height = H; ctx.imageSmoothingQuality = 'high'; last = -1; draw(cur);
+      canvas.width = W; canvas.height = H; ctx.imageSmoothingQuality = HANDY ? 'high' : 'medium'; last = -1; draw(cur);
     }
     function nearest(i) {
       for (let d = 0; d < N; d++) {
