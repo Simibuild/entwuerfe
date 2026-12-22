@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bestattungsinstitut Bettina Velke | Bestatter in Saalfeld und Rudolstadt</title>
+<meta name="description" content="Familiengeführtes Bestattungshaus in Saalfeld seit 1992. Rund um die Uhr persönlich erreichbar, eigener Trauerfeierraum, Urnentrauerfeier auf Wunsch innerhalb von 5 Werktagen.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FuneralHome","name":"Bestattungsinstitut Bettina Velke","telephone":"+49367155150","address":{"@type":"PostalAddress","streetAddress":"Fingersteinstr. 2","postalCode":"07318","addressLocality":"Saalfeld","addressCountry":"DE"},"email":"info@bestattungvelke.de","foundingDate":"1992"}</script>
+<style>
+:root{--bg:#FFF9EF;--ink:#2a2f2b;--mute:#6b6b6b;--deep:#2e3b35;--deep2:#3d4e46;--gold:#b98a4a;--gold2:#e8c98e;--line:#e9dfcd;--card:#fffdf8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.2;letter-spacing:.2px}
+h2{font-size:clamp(1.7rem,4.2vw,2.5rem);margin-bottom:1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:84px 0;overflow-x:clip}
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,249,239,.94);border-bottom:1px solid var(--line);transition:transform .35s}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-size:1.02rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;font-size:.93rem}
+nav a{text-decoration:none;color:var(--deep2);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
+nav a:hover{border-color:var(--gold);color:var(--ink)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:1rem;border:1px solid var(--gold);background:var(--gold);color:#fff;transition:transform .25s,box-shadow .25s,background .25s,color .25s;cursor:pointer;font-family:inherit}
+.btn:hover,.btn:active{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,10,.18)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover,.btn.ghost:active{background:rgba(255,255,255,.12)}
+.hbtn{display:none}
+/* HERO */
+.hero{position:relative;height:300vh;padding:0}
+.stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:var(--deep);color:#f7efe0;display:flex;flex-direction:column;justify-content:center}
+.stage svg.rays{position:absolute;inset:0;width:100%;height:100%}
+.ray{transform-origin:50% 100%;will-change:transform,opacity}
+.hero-in{position:relative;z-index:2;padding-top:70px}.hero-in h1{max-width:760px}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.5rem);margin-bottom:18px}
+.hero p.lead{font-size:1.1rem;max-width:560px;color:#eadfc8}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stepbar{position:absolute;z-index:3;left:0;right:0;bottom:24px}
+.stepbar .wrap{display:flex;align-items:center;gap:16px;font-size:.92rem;color:#eadfc8}
+.bar{flex:1;height:3px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold2);transform-origin:left}
+.candle{position:absolute;right:max(6vw,24px);bottom:90px;width:clamp(90px,16vw,170px);z-index:1}
+.flame{transform-origin:50% 100%;animation:fl 3.4s ease-in-out infinite alternate}
+@keyframes fl{0%{transform:scale(1,1) rotate(-1deg)}100%{transform:scale(.96,1.06) rotate(1.2deg)}}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.from-left{transform:translateX(-30px)}
+.reveal.from-right{transform:translateX(30px)}
+.reveal.in{opacity:1;transform:none}
+[data-ink] .w{color:#cdbfa6;transition:color .6s}
+[data-ink] .w.on{color:var(--ink)}
+.dark [data-ink] .w{color:#7c8b83}.dark [data-ink] .w.on{color:#fff}
+.sub{color:var(--mute);max-width:620px;margin-bottom:34px}
+/* Leistungen */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:26px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;cursor:default}
+.tile:hover,.tile.tap{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 30px rgba(60,40,10,.12)}
+.tile svg{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px;transition:transform .5s}
+.tile:hover svg,.tile.tap svg{transform:scale(1.12) rotate(4deg)}
+.tile h3{font-size:1.12rem;margin-bottom:6px}
+.tile p{color:var(--mute);font-size:.95rem}
+.bullets{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
+.bullets li{display:flex;gap:12px;align-items:flex-start}
+.bul{flex:none;width:22px;height:22px;margin-top:3px;opacity:0;transform:scale(.3);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.bul svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2}
+.in .bul,.bul.in{opacity:1;transform:none}
+/* Räume */
+.alt{background:#f6ecda}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin-top:30px}
+.photo{background:#fff;padding:10px 10px 14px;box-shadow:0 8px 24px rgba(60,40,10,.14);border-radius:3px;transition:transform .5s,box-shadow .5s}
+.photo:hover,.photo.tap{transform:translateY(-6px);box-shadow:0 18px 34px rgba(60,40,10,.2)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{font-size:.92rem;color:var(--mute);padding-top:9px;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:34px}
+.fact{border-left:2px solid var(--gold);padding:4px 0 4px 14px}
+.fact b{display:block;font-weight:500;font-size:1.1rem}
+.fact span{color:var(--mute);font-size:.93rem}
+/* Über uns */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.about .photo{transform:rotate(0)}
+/* Zeiten */
+.hours{width:100%;max-width:420px;border-collapse:collapse}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+/* FAQ */
+.faq{max-width:760px;display:grid;gap:12px;margin-top:20px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .4s,transform .4s}
+.faq details[open]{box-shadow:0 12px 26px rgba(60,40,10,.1)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;position:relative;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateY(-70%) rotate(45deg);transition:transform .4s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .ans{padding:0 20px 18px;color:var(--mute);animation:unf .6s ease both;transform-origin:top}
+@keyframes unf{from{opacity:0;transform:perspective(600px) rotateX(-40deg) translateY(-8px)}to{opacity:1;transform:none}}
+/* Kontakt */
+.contact{background:var(--deep);color:#f7efe0}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact a{color:var(--gold2)}
+.phone{font-size:clamp(1.6rem,4vw,2.3rem);text-decoration:none;display:block;margin:6px 0 4px}
+.legal{background:#efe5d2;padding:50px 0;font-size:.88rem;color:#444}
+.legal details{max-width:900px}
+.legal summary{cursor:pointer;font-size:1.05rem;margin-bottom:12px}
+.legal h4{margin:16px 0 4px;font-size:.95rem}.legal p{margin-bottom:8px}
+footer{background:#222a26;color:#cfc6b4;text-align:center;padding:26px 20px;font-size:.88rem}
+@media(max-width:820px){
+ nav{display:none}.hbtn{display:inline-block;padding:8px 16px;font-size:.9rem}
+ section{padding:60px 0}
+ .about,.contact .grid{grid-template-columns:1fr}
+ .hero{height:300vh}
+ .stage{justify-content:flex-start;padding-top:64px}
+ .hero-in{padding-top:18px}
+ .hero h1{font-size:1.65rem;margin-bottom:10px}
+ .hero p.lead{font-size:.98rem}
+ .hero .btns{margin-top:16px}.btn{padding:11px 18px;font-size:.95rem}
+ .candle{width:80px;bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}.bul{opacity:1;transform:none}
+ [data-ink] .w{color:inherit}
+ .hero{height:auto}.stage{position:relative;height:auto;min-height:100vh}
+ .stepbar{display:none}
+ html{scroll-behavior:auto}
+}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#start">Bestattungsinstitut Bettina Velke</a>
+<nav><a href="#leistungen">Leistungen</a><a href="#raeume">Räume</a><a href="#ueber">Über uns</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+<a class="btn hbtn" href="tel:+49367155150">Anrufen</a>
+</div></header>
+
+<div class="hero" id="start"><div class="stage">
+<svg class="rays" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="rg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8c98e" stop-opacity=".55"/><stop offset="1" stop-color="#e8c98e" stop-opacity="0"/></linearGradient>
+<radialGradient id="gl" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#e8c98e" stop-opacity=".35"/><stop offset="1" stop-color="#e8c98e" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="700" fill="url(#gl)" id="glow"/>
+<g id="rays"></g>
+</svg>
+<svg class="candle" viewBox="0 0 100 220" aria-hidden="true">
+<ellipse cx="50" cy="206" rx="34" ry="6" fill="#000" opacity=".2"/>
+<rect x="34" y="92" width="32" height="112" rx="4" fill="#f4ead6"/>
+<rect x="34" y="92" width="32" height="10" rx="4" fill="#e2d4b6"/>
+<rect x="49" y="78" width="2.4" height="16" fill="#3a2f22"/>
+<g class="flame"><path d="M50 18 C62 38 66 52 50 78 C34 52 38 38 50 18Z" fill="#f6c76a"/><path d="M50 40 C57 52 58 62 50 76 C42 62 43 52 50 40Z" fill="#fff3cf"/></g>
+</svg>
+<div class="wrap hero-in">
+<h1>Bestatter in Saalfeld und Rudolstadt: Wir begleiten Sie persönlich, wenn ein Abschied ansteht</h1>
+<p class="lead">Familiengeführtes Bestattungshaus seit 1992. Im Trauerfall sind wir rund um die Uhr für Sie erreichbar.</p>
+<div class="btns"><a class="btn" href="tel:+49367155150">Jetzt anrufen: 03671 55 150</a><a class="btn ghost" href="mailto:info@bestattungvelke.de">Nachricht schreiben</a></div>
+</div>
+<div class="stepbar"><div class="wrap"><span id="stepTxt">Erreichbar, Tag und Nacht</span><div class="bar"><i id="barI"></i></div></div></div>
+</div></div>
+
+<section id="leistungen"><div class="wrap">
+<h2 data-ink>Unsere Bestattungsleistungen im Überblick</h2>
+<p class="sub reveal">Wir stehen Ihnen bei einer Bestattung in Saalfeld, Rudolstadt, Bad Blankenburg, Kamsdorf, Unterwellenborn, Kaulsdorf, Leutenberg, Probstzella sowie im gesamten Bundesgebiet zur Seite.</p>
+<div class="tiles">
+<div class="tile reveal"><svg viewBox="0 0 48 48"><path d="M8 40h32M24 8v18M16 16h16M14 40c0-6 4-10 10-10s10 4 10 10"/></svg><h3>Bestattungsarten</h3><p>Erd- und Feuerbestattung, Seebestattung, Friedwald- und Baumbestattung, Almbestattung, Windbestattung sowie Erinnerungsdiamanten.</p></div>
+<div class="tile reveal from-right"><svg viewBox="0 0 48 48"><path d="M10 22l14-12 14 12v18H10zM20 40V28h8v12"/></svg><h3>Besondere Abschiede</h3><p>„Urne nach Hause“ und „Baum nach Hause“.</p></div>
+<div class="tile reveal from-left"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13"/></svg><h3>Persönliche Begleitung</h3><p>Bettina und André Velke als hauseigene Trauerredner sowie Sohn Philipp im Außendienst.</p></div>
+<div class="tile reveal"><svg viewBox="0 0 48 48"><path d="M6 30h30l6-8v8M6 30v-8h22v8"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg><h3>Service und Überführung</h3><p>Einfühlsame Hausbesuche sowie bundes- und weltweite Überführungen.</p></div>
+</div>
+</div></section>
+
+<section id="raeume" class="alt"><div class="wrap">
+<h2 data-ink>Ein geschützter Ort für einen würdevollen Abschied</h2>
+<p class="sub reveal">Unser Bestattungshaus in der Fingersteinstraße 2 in Saalfeld bietet Ihnen Raum für einen Abschied im engsten Kreis.</p>
+<ul class="bullets">
+<li class="reveal"><span class="bul"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Klimatisierte Kapelle und Trauerfeierraum für individuelle Abschiedszeremonien (bis zu 35 Teilnehmer)</li>
+<li class="reveal"><span class="bul"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Raum für Familienzusammenkünfte zum gemeinsamen Beisammensein nach der Trauerfeier (bis zu 35 Teilnehmer)</li>
+<li class="reveal"><span class="bul"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Hauseigene Kühlzellen für eine würdevolle Versorgung vor Ort</li>
+<li class="reveal"><span class="bul"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></span>Kostenfreie Parkplätze direkt auf unserem Grundstück</li>
+</ul>
+<div class="photos">
+<figure class="photo reveal from-left"><img loading="lazy" src="https://bestattungvelke.de/.cm4all/mediadb/Bilder/Rundgang/Haus.jpg" alt="Das Bestattungshaus in Saalfeld"><figcaption>Unser Haus in Saalfeld</figcaption></figure>
+<figure class="photo reveal"><img loading="lazy" src="https://bestattungvelke.de/.cm4all/mediadb/Bilder/Rundgang/Feierraum_web.jpg" alt="Der Trauerfeierraum"><figcaption>Der Trauerfeierraum</figcaption></figure>
+<figure class="photo reveal from-right"><img loading="lazy" src="https://bestattungvelke.de/.cm4all/mediadb/Bilder/Rundgang/Eingang1.jpg" alt="Der Eingangsbereich"><figcaption>Der Eingangsbereich</figcaption></figure>
+</div>
+</div></section>
+
+<section id="ueber"><div class="wrap about">
+<div>
+<h2 data-ink>Ein Familienbetrieb, der für Sie da ist</h2>
+<p class="reveal">Als familiengeführtes Bestattungshaus begleiten wir Sie seit 1992 einfühlsam und zuverlässig in schweren Stunden. Wir sind das einzige Bestattungsinstitut in Saalfeld und Rudolstadt mit eigenem Trauerfeierraum. Auf Wunsch ermöglichen wir eine Urnentrauerfeier bereits innerhalb von 5 Werktagen sowie die Möglichkeit der „Urne nach Hause“.</p>
+</div>
+<figure class="photo reveal from-right"><img loading="lazy" src="https://bestattungvelke.de/.cm4all/mediadb/Bilder/Rundgang/Tresen.jpg" alt="Der Empfangsbereich im Bestattungshaus"><figcaption>Der Empfang in unserem Haus</figcaption></figure>
+</div></section>
+
+<section id="fragen" class="alt"><div class="wrap">
+<h2 data-ink>Häufige Fragen</h2>
+<div class="faq">
+<details class="reveal"><summary>Wie erreiche ich Sie im Trauerfall?</summary><div class="ans">Wir sind rund um die Uhr persönlich für Sie erreichbar, auch für die Abholung: 03671 55 150 oder 03672 480 733.</div></details>
+<details class="reveal"><summary>Wie schnell ist eine Urnentrauerfeier möglich?</summary><div class="ans">Auf Wunsch ermöglichen wir eine Urnentrauerfeier bereits innerhalb von 5 Werktagen.</div></details>
+<details class="reveal"><summary>Welche Bestattungsarten bieten Sie an?</summary><div class="ans">Erd- und Feuerbestattung, Seebestattung, Friedwald- und Baumbestattung, Almbestattung, Windbestattung sowie Erinnerungsdiamanten. Dazu „Urne nach Hause“ und „Baum nach Hause“.</div></details>
+<details class="reveal"><summary>Wie viele Personen finden im Trauerfeierraum Platz?</summary><div class="ans">In der klimatisierten Kapelle und im Raum für Familienzusammenkünfte jeweils bis zu 35 Teilnehmer.</div></details>
+<details class="reveal"><summary>Gibt es Parkplätze am Bestattungshaus?</summary><div class="ans">Ja, kostenfreie Parkplätze stehen direkt auf unserem Grundstück zur Verfügung.</div></details>
+</div>
+</div></section>
+
+<section id="kontakt" class="contact dark"><div class="wrap grid">
+<div>
+<h2 data-ink>Wir sind für Sie da</h2>
+<p>24-Stunden-Rufbereitschaft und Abholung</p>
+<a class="phone" href="tel:+49367155150">03671 55 150</a>
+<p>oder 03672 480 733</p>
+<p style="margin-top:18px"><a href="mailto:info@bestattungvelke.de">info@bestattungvelke.de</a></p>
+<p style="margin-top:18px">Bestattungsinstitut Bettina Velke<br>Fingersteinstr. 2<br>07318 Saalfeld</p>
+<div class="btns" style="margin-top:22px"><a class="btn" href="tel:+49367155150">Jetzt anrufen</a></div>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Öffnungszeiten</h3>
+<table class="hours" style="color:#f7efe0"><tr><td>Montag bis Freitag</td><td>9:00 bis 15:00 Uhr</td></tr><tr><td>Samstag, Sonntag</td><td>geschlossen</td></tr></table>
+<p style="margin-top:14px;color:#eadfc8">Im Trauerfall sind wir rund um die Uhr erreichbar.</p>
+</div>
+</div></section>
+
+<section class="legal"><div class="wrap">
+<details><summary>Impressum und Datenschutz</summary>
+<h4>Impressum</h4>
+<p>Angaben gemäß § 5 TMG:</p>
+<h4>Bestattungsinstitut Bettina Velke</h4>
+<h4>Inhaberin: Bettina Velke</h4>
+<h4>Fingersteinstr. 2</h4>
+<h4>07318 Saalfeld</h4>
+<h4>Tel.: 03671-55150 oder 03672-480733</h4>
+<h4>Fax: 03671-551512</h4>
+<p>Mail:</p>
+<h4>info@bestattungvelke.de</h4>
+<h4>USt-IdNr.: DE272300165</h4>
+<p>Für den Inhalt verantwortlich:</p>
+<h4>Bestattungsinstitut Bettina Velke</h4>
+<h4>Fingersteinstr. 2</h4>
+<h4>07318 Saalfeld</h4>
+<h4>Tel.: 03671-55150 oder 03672-480733</h4>
+<h4>Fax: 03671-551512</h4>
+<h4>Mail: info@bestattungvelke.de</h4>
+<h4>Rechtliche Hinweise</h4>
+<p>Das Bestattungsinstitut Bettina Velke ist um Richtigkeit und Aktualität der auf dieser Internetpräsenz bereitgestellten Informationen bemüht. Trotzdem können Fehler und Unklarheiten nicht vollständig ausgeschlossen werden. Das Bestattungsinstitut Bettina Velke übernimmt deshalb keine Gewähr für die Aktualität, Richtigkeit, Vollständigkeit oder Qualität der bereitgestellten Informationen. Für Schäden materieller oder immaterieller Art, die durch die Nutzung oder Nichtnutzung der dargebotenen Information bzw. durch die Nutzung fehlerhafter und unvollständiger Informationen unmittelbar oder mittelbar verursacht werden, haftet das Bestattungsinstitut Bettina Velke nicht, sofern ihr nicht nachweislich vorsätzliches oder grob fahrlässiges Verschulden zur last fällt. Gleiches gilt für kostenlos zum Download bereitgehaltene Software. Das Bestattungsinstitut Bettina Velke behält es sich vor, Teile des Internetangebots oder gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen.</p>
+<p>Die Verantwortlichkeit für fremde Inhalte, die beispielsweise durch direkte oder indirekte Verknüpfungen (z.B. so genannte Links) zu anderen Anbietern bereitgehalten werden, setzt unter andere positive Kenntnis des rechtswidrigen bzw. strafbaren Inhaltes voraus. Fremde Inhalte sind in geeigneter Weise gekennzeichnet. Das Bestattungsinstitut Bettina Velke hat auf fremde Inhalte keinerlei Einfluss und macht sich diese Inhalte auch nicht zu Eigen. Das Bestattungsinstitut Bettina Velke hat keine positive Kenntnis über rechtswidrige oder anstößige Inhalte auf den verknüpften Seiten fremder Anbieter. Sollten auf den verknüpften Seiten fremder Anbieter dennoch rechtswidrige oder Anstößige Inhalte enthalten sein, so distanziert sich das Bestattungsinstitut Bettina Velke von diesen Inhalten ausdrücklich.</p>
+<h4>Rechtliche Hinweise zum Urheberrecht</h4>
+<p>Das Layout der Homepage, die verwendeten Grafiken sowie die sonstigen Inhalte sind urheberrechtlich geschützt.</p>
+<p>Haftungsausschluss:</p>
+<h4>Haftung für Inhalte</h4>
+<p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+<h4>Haftung für Links</h4>
+<p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+<h4>Urheberrecht</h4>
+<p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+<h4>Datenschutz</h4>
+<p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder eMail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
+<p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+<p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit ausdrücklich widersprochen. Die Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von Werbeinformationen, etwa durch Spam-Mails, vor.</p>
+<h4>Datenschutzerklärung für die Nutzung von Google Analytics</h4>
+<p>Diese Website benutzt Google Analytics, einen Webanalysedienst der Google Inc. (&quot;Google&quot;). Google Analytics verwendet sog. &quot;Cookies&quot;, Textdateien, die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website durch Sie ermöglichen. Die durch den Cookie erzeugten Informationen über Ihre Benutzung dieser Website werden in der Regel an einen Server von Google in den USA übertragen und dort gespeichert. Im Falle der Aktivierung der IP-Anonymisierung auf dieser Webseite wird Ihre IP-Adresse von Google jedoch innerhalb von Mitgliedstaaten der Europäischen Union oder in anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum zuvor gekürzt.</p>
+<p>Nur in Ausnahmefällen wird die volle IP-Adresse an einen Server von Google in den USA übertragen und dort gekürzt. Im Auftrag des Betreibers dieser Website wird Google diese Informationen benutzen, um Ihre Nutzung der Website auszuwerten, um Reports über die Websiteaktivitäten zusammenzustellen und um weitere mit der Websitenutzung und der Internetnutzung verbundene Dienstleistungen gegenüber dem Websitebetreiber zu erbringen. Die im Rahmen von Google Analytics von Ihrem Browser übermittelte IP-Adresse wird nicht mit anderen Daten von Google zusammengeführt.</p>
+<p>Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software verhindern; wir weisen Sie jedoch darauf hin, dass Sie in diesem Fall gegebenenfalls nicht sämtliche Funktionen dieser Website vollumfänglich werden nutzen können. Sie können darüber hinaus die Erfassung der durch das Cookie erzeugten und auf Ihre Nutzung der Website bezogenen Daten (inkl. Ihrer IP-Adresse) an Google sowie die Verarbeitung dieser Daten durch Google verhindern, indem sie das unter dem folgenden Link verfügbare Browser-Plugin herunterladen und installieren:</p>
+<h4>http://tools.google.com/dlpage/gaoptout?hl=de</h4>
+<p>.</p>
+<h4>Datenschutzerklärung für die Nutzung von Google Adsense</h4>
+<p>Diese Website benutzt Google AdSense, einen Dienst zum Einbinden von Werbeanzeigen der Google Inc. (&quot;Google&quot;). Google AdSense verwendet sog. &quot;Cookies&quot;, Textdateien, die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website ermöglicht. Google AdSense verwendet auch so genannte Web Beacons (unsichtbare Grafiken). Durch diese Web Beacons können Informationen wie der Besucherverkehr auf diesen Seiten ausgewertet werden.</p>
+<p>Die durch Cookies und Web Beacons erzeugten Informationen über die Benutzung dieser Website (einschließlich Ihrer IP-Adresse) und Auslieferung von Werbeformaten werden an einen Server von Google in den USA übertragen und dort gespeichert. Diese Informationen können von Google an Vertragspartner von Google weiter gegeben werden. Google wird Ihre IP-Adresse jedoch nicht mit anderen von Ihnen gespeicherten Daten zusammenführen.</p>
+<p>Sie können die Installation der Cookies durch eine entsprechende Einstellung Ihrer Browser Software verhindern; wir weisen Sie jedoch darauf hin, dass Sie in diesem Fall gegebenenfalls nicht sämtliche Funktionen dieser Website voll umfänglich nutzen können. Durch die Nutzung dieser Website erklären Sie sich mit der Bearbeitung der über Sie erhobenen Daten durch Google in der zuvor beschriebenen Art und Weise und zu dem zuvor benannten Zweck einverstanden.</p>
+<h4>Datenschutzerklärung für die Nutzung von Google +1</h4>
+<p>Erfassung und Weitergabe von Informationen:</p>
+<p>Mithilfe der Google +1-Schaltfläche können Sie Informationen weltweit veröffentlichen. über die Google +1-Schaltfläche erhalten Sie und andere Nutzer personalisierte Inhalte von Google und unseren Partnern. Google speichert sowohl die Information, dass Sie für einen Inhalt +1 gegeben haben, als auch Informationen über die Seite, die Sie beim Klicken auf +1 angesehen haben. Ihre +1 können als Hinweise zusammen mit Ihrem Profilnamen und Ihrem Foto in Google-Diensten, wie etwa in Suchergebnissen oder in Ihrem Google-Profil, oder an anderen Stellen auf Websites und Anzeigen im Internet eingeblendet werden.</p>
+<p>Google zeichnet Informationen über Ihre +1-Aktivitäten auf, um die Google-Dienste für Sie und andere zu verbessern. Um die Google +1-Schaltfläche verwenden zu können, benötigen Sie ein weltweit sichtbares, öffentliches Google-Profil, das zumindest den für das Profil gewählten Namen enthalten muss. Dieser Name wird in allen Google-Diensten verwendet. In manchen Fällen kann dieser Name auch einen anderen Namen ersetzen, den Sie beim Teilen von Inhalten über Ihr Google-Konto verwendet haben. Die Identität Ihres Google-Profils kann Nutzern angezeigt werden, die Ihre E-Mail-Adresse kennen oder über andere identifizierende Informationen von Ihnen verfügen.</p>
+<p>Verwendung der erfassten Informationen:</p>
+<p>Neben den oben erläuterten Verwendungszwecken werden die von Ihnen bereitgestellten Informationen gemäß den geltenden Google-Datenschutzbestimmungen genutzt. Google veröffentlicht möglicherweise zusammengefasste Statistiken über die +1-Aktivitäten der Nutzer bzw. gibt diese an Nutzer und Partner weiter, wie etwa Publisher, Inserenten oder verbundene Websites.</p>
+<p>Quellverweis:</p>
+<h4>Disclaimer</h4>
+<p>von eRecht24, dem Portal zum Internetrecht von Rechtsanwalt Sören Siebert,</p>
+<h4>Datenschutzerklärung Google Analytics</h4>
+<h4>,</h4>
+<h4>Google Adsense Datenschutzerklärung</h4>
+<h4>,</h4>
+<h4>Datenschutzerklärung Google +1</h4>
+<h4>DATENSCHUTZERKLÄRUNG BESTATTUNGSINSTITUT BETTINA VELKE</h4>
+<p>Diese Datenschutzerklärung gilt für die Erhebung, Verarbeitung und Nutzung Ihrer personenbezogene Daten („Datenverarbeitung“) bei der Nutzung der Internetseite von www.bestattungvelke.de.</p>
+<p>Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir erheben und verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen, insbesondere den Bestimmungen des BDSG sowie der DS-GVO. In diesen Datenschutzinformationen informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung im Rahmen unserer Website.</p>
+<p>Nachfolgend möchten wir Sie im Einzelnen darüber informieren, welche Daten wir zu welchem Zweck erheben, verarbeiten und nutzen und wie Sie diesen Datenverarbeitungen widersprechen können.</p>
+<h4>§1 Name und Anschrift des Verantwortlichen</h4>
+<h4>Die verantwortliche Stelle für die Datenverarbeitung ist</h4>
+<p>Bettina Velke, Fingersteinstr. 2, 07318 Saalfeld, info@bestattungvelke.de, Tel.: 03671-55150,</p>
+<h4>Fax: 03671-551512</h4>
+<p>Gesetzliche/r Vertreter:</p>
+<h4>Inhaberin Bettina Velke</h4>
+<h4>§2 Name und Anschrift des Datenschutzbeauftragten</h4>
+<p>Bettina Velke, Fingersteinstr. 2, 07318 Saalfeld, info@bestattungvelke.de,</p>
+<h4>Tel.: 03671-55150, Fax: 03671-551512</h4>
+<p>Der Datenschutzbeauftragte des für die Verarbeitung Verantwortlichen ist:</p>
+<p>Bettina Velke, Fingersteinstr. 2, 07318 Saalfeld, info@bestattungvelke.de,</p>
+<h4>Tel.: 03671-55150, Fax: 03671-551512</h4>
+<h4>§3 Umfang der Verarbeitung personenbezogener Daten</h4>
+<p>Um die Funktionsfähigkeit unserer Internetseite sowie die Bereitstellung unserer Inhalte und Leistungen zu gewährleisten, ist es erforderlich, dass wir personenbezogene Daten unserer Nutzer erheben und verwenden.</p>
+<p>Personenbezogene Daten werden ausschließlich auf Servern in der europäischen Union gespeichert und verarbeitet.</p>
+<p>* Alle Daten werden auf Basis des SSL-Verfahrens verschlüsselt.</p>
+<p>Die Datenverarbeitung erfolgt auf Basis der gesetzlichen Bestimmungen des Art 6 Abs. 1 lit a (Einwilligung) und/oder f (berechtigtes Interesse) der DSGVO. Ist die Verarbeitung zur Wahrung eines berechtigten Interesses unseres Unternehmens oder eines Dritten erforderlich und überwiegen die Interessen, Grundrechte und Grundfreiheiten des Betroffenen das erstgenannte Interesse nicht, so dient Art. 6 Abs. 1 lit. f DSGVO als Rechtsgrundlage für die Verarbeitung.</p>
+<p>Eine darüber hinausgehende Nutzung findet nur mit ausdrücklicher Einwilligung des Kunden statt. Im Einzelnen werden Daten wie folgt erhoben und verarbeitet:</p>
+<p>* In unserem Server werden beim Besuch unserer Internetseite automatisch Log-File-Daten erhoben und in einer internen Protokolldatei gespeichert, die über</p>
+<p>Ihren Browser an uns übermittelt werden. Hierbei handelt es sich um folgende Daten:</p>
+<h4>*</h4>
+<h4>Typ und Version des von Ihnen verwendeten Browsers,</h4>
+<h4>*</h4>
+<h4>Typ und Version des von Ihnen verwendeten Betriebssystems,</h4>
+<h4>*</h4>
+<h4>URL der Seite, über die Sie zu uns gelangt sind,</h4>
+<h4>*</h4>
+<h4>Suchworte, über die Sie unsere Seite gefunden haben,</h4>
+<h4>*</h4>
+<h4>Datum und Uhrzeit des Abrufs unserer Website,</h4>
+<h4>*</h4>
+<p>Namen der von Ihnen abgerufenen Unterseiten.</p>
+<p>Diese Daten erheben und verarbeiten wir in anonymisierter Form, das heißt: Sie können nicht einer bestimmten Person zugeordnet werden. Zweck der Datenerhebung und -verarbeitung ist die Auswertung zu internen systembezogenen und statistischen Zwecken. Des Weiteren zum Zweck der technischen Sicherheit, insbesondere zur Abwehr von Angriffsversuchen auf unseren Webserver; ferner zur Missbrauchskontrolle bei Verdacht und zur Aufklärung des Verdachts einer strafrechtlich relevanten Nutzung. Die IP- Adresse wird nur bei Angriffen auf unsere Netzinfrastruktur ausgewertet.</p>
+<p>Rechtsgrundlage für die Verarbeitung der Daten ist Art 6 Abs 1 lit b (notwendig zur Vertragserfüllung) der DSGVO.</p>
+<h4>*</h4>
+<p>Zahlungsdaten – Konto- oder Kreditkartendaten werden für die Abwicklung kostenpflichtiger Bestellungen verwendet.</p>
+<p>Rechtsgrundlage für die Verarbeitung der Daten ist Art 6 Abs 1 lit b (notwendig zur Vertragserfüllung) der DSGVO.</p>
+<h4>*</h4>
+<p>Wird der Newsletter unseres Unternehmens abonniert, so werden die Daten in der jeweiligen Eingabemaske an den für die Verarbeitung Verantwortlichen übermittelt.</p>
+<p>Bei der Anmeldung zum Newsletter werden die IP-Adresse des Nutzers sowie Datum und Uhrzeit der Registrierung gespeichert. Dies dient dazu einen Missbrauch der Dienste oder der E-Mail-Adresse der betroffenen Person zu verhindern. Eine Weitergabe der Daten an Dritte erfolgt nicht. Eine Ausnahme besteht dann, wenn eine gesetzliche Verpflichtung zur Weitergabe besteht.</p>
+<p>Die Daten werden ausschließlich für den Versand des Newsletters verwendet. Das Abonnement des Newsletters kann durch die betroffene Person jederzeit gekündigt werden. Ebenso kann die Einwilligung in die Speicherung der personenbezogenen Daten jederzeit widerrufen werden. Zu diesem Zweck findet sich in jedem Newsletter ein entsprechender Link.</p>
+<p>Rechtsgrundlage für die Verarbeitung der Daten nach Anmeldung zum Newsletters durch den Nutzer ist bei Vorliegen einer Einwilligung des Nutzers Art. 6 Abs. 1 lit. a DSGVO. Rechtsgrundlage für den Versand des Newsletters infolge des Verkaufs von Waren oder Dienstleistungen ist § 7 Abs. 3 UWG.</p>
+<p>X Sofern Sie in die Nutzung Ihrer E-Mail-Adresse für den Empfang unseres Newsletters und die Zusendung von Angeboten eingewilligt haben, haben Sie uns gegenüber die nachfolgende Einwilligungserklärung abgegeben.</p>
+<h4>Zitat der Einwilligungserklärung</h4>
+<p>Wir haben Ihre Einwilligungserklärung protokolliert.</p>
+<p>X Wenn Sie das Kontaktformular auf unserer Webseite nutzen, welches für die elektronische Kontaktaufnahme genutzt werden kann oder über unsere E-Mailadresse Kontakt zu uns aufnehmen, so werden die von Ihnen übermittelten personenbezogenen Daten automatisch gespeichert. Die Speicherung dient allein zu Zwecken der Bearbeitung oder der Kontaktaufnahme zur betroffenen Person. Eine Weitergabe der Daten an Dritte findet nicht statt. Rechtsgrundlage für die Verarbeitung der Daten ist bei Vorliegen einer Einwilligung des Nutzers Art. 6 Abs. 1 lit. a DSGVO.</p>
+<p>Rechtsgrundlage für die Verarbeitung der Daten, die im Zuge einer Übersendung einer E-Mail übermittelt werden, ist Art. 6 Abs. 1 lit. f DSGVO. Zielt der E-Mail-Kontakt auf den Abschluss eines Vertrages ab, so ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit. b DSGVO.</p>
+<p>§4 Rechtsgrundlage für die Verarbeitung personenbezogener Date</p>
+<h4>n</h4>
+<p>Soweit wir für Verarbeitungsvorgänge personenbezogener Daten eine Einwilligung der betroffenen Personen einholen, dient Art. 6 Absatz. 1 lit. a EU-Datenschutz-Grundverordnung (DS- GVO) als Rechtsgrundlage.</p>
+<p>Bei der Verarbeitung von personenbezogenen Daten, die zur Erfüllung eines Vertrages, dessen Vertragspartei die betroffene Person ist, erforderlich ist, dient Art. 6 Absatz 1 lit.b DS-GVO als Rechtsgrundlage. Dies gilt auch für die Verarbeitungsvorgänge, die zur Durchführung vorvertraglicher Maßnahmen erforderlich sind.</p>
+<p>Soweit eine Verarbeitung personenbezogener Daten zur Erfüllung einer rechtlichen Verpflichtung erforderlich ist, der unser Unternehmen unterliegt, dient Art. 6 Absatz 1 lit. c DS-GVO als Rechtsgrundlage.</p>
+<p>Ist die Verarbeitung zur Wahrung eines berechtigen Interesses unseres Unternehmens oder eines Dritten erforderlich und überwiegen die Interessen, Grundrechte und Grundfreiheiten des Betroffenen das erstgenannte Interesse nicht, so dient Art. 6 Absatz 1 lit. f DS-GVO als Rechtsgrundlage für die Verarbeitung.</p>
+<h4>§5 Empfänger der Daten oder Kategorien von Empfängern</h4>
+<p>X Nach Eingabe und Übermittlung Ihrer Daten, gelangen diese direkt über eine verschlüsselte Verbindung auf den Server eines externen Dienstleisters STRATO AG.</p>
+<p>X Eine Datenübermittlung an Dritte erfolgt nicht, mit Ausnahme der Übermittlung der Kreditkartendaten an die abwickelnden zum Zwecke der Abbuchung des Einkaufspreises, an das von uns beauftragte Transportunternehmen/Versandunternehmen zur Zustellung der Ware sowie an unseren Steuerberater zur Erfüllung unserer steuerrechtlichen Verpflichtungen.</p>
+<p>§6 Routinemäßige Löschung und Speicherung personenbezogener Daten</p>
+<p>Wir verarbeiten und speichern personenbezogene Daten der betroffenen Person nur für den Zeitraum, der zur Erreichung des Speicherungszwecks erforderlich ist oder sofern dies durch den Europäischen Richtlinien- und Verordnungsgeber oder einen anderen Gesetzgeber in Gesetzen oder Vorschriften, welchen der für die Verarbeitung Verantwortliche unterliegt, vorgesehen wurde.</p>
+<p>Entfällt der Speicherungszweck oder läuft eine vom Europäischen Richtlinien- und Verordnungsgeber oder einem anderen zuständigen Gesetzgeber vorgeschriebene Speicherfrist ab, werden die personenbezogenen Daten routinemäßig und entsprechend den gesetzlichen Vorschriften gesperrt oder gelöscht.</p>
+<p>X Im Falle der Erfassung der Daten zur Bereitstellung der Website ist dies der Fall, wenn die jeweilige Sitzung beendet ist.</p>
+<p>X Im Falle eines Newsletter-Abonnement ist dies der Fall solange das Abonnement aktiv ist.</p>
+<h4>§7 Ihre Rechte</h4>
+<p>HINWEIS: Es folgt eine Auflistung der in der DSGVO bezeichneten Rechte. Falls einer der Punkte nicht auf Ihre Webseite zutrifft, können sie den Punkt löschen.</p>
+<p>Werden personenbezogene Daten von Ihnen verarbeitet, sind Sie Betroffener i.S.d. DSGVO und</p>
+<p>es stehen Ihnen folgende Rechte gegenüber dem Verantwortlichen zu:</p>
+<h4>Auskunftsrecht</h4>
+<p>Sie können von dem Verantwortlichen eine Bestätigung darüber verlangen, ob personenbezogene Daten, die Sie betreffen, von uns verarbeitet werden.</p>
+<p>Liegt eine solche Verarbeitung vor, können Sie von dem Verantwortlichen über folgende Informationen Auskunft verlangen:</p>
+<p>a. die Zwecke, zu denen die personenbezogenen Daten verarbeitet werden;</p>
+<p>b. die Kategorien von personenbezogenen Daten, welche verarbeitet werden;</p>
+<p>c. die Empfänger bzw. die Kategorien von Empfängern, gegenüber denen die Sie betreffenden personenbezogenen Daten offen gelegt wurden oder noch offen gelegt werden;</p>
+<p>d. die geplante Dauer der Speicherung der Sie betreffenden personenbezogenen Daten oder, falls konkrete Angaben hierzu nicht möglich sind, Kriterien für die Festlegung der Speicherdauer;</p>
+<p>e. das Bestehen eines Rechts auf Berichtigung oder Löschung der Sie betreffenden personenbezogenen Daten, eines Rechts auf Einschränkung der Verarbeitung durch den Verantwortlichen oder eines Widerspruchsrechts gegen diese Verarbeitung;</p>
+<p>f. das Bestehen eines Beschwerderechts bei einer Aufsichtsbehörde;</p>
+<p>g. alle verfügbaren Informationen über die Herkunft der Daten, wenn die personenbezogenen Daten nicht bei der betroffenen Person erhoben werden;</p>
+<p>h. das Bestehen einer automatisierten Entscheidungsfindung einschließlich Profiling gemäß Art. 22 Abs. 1 und 4 DS-GVO und – zumindest in diesen Fällen – aussagekräftige Informationen über die involvierte Logik sowie die Tragweite und die angestrebten Auswirkungen einer derartigen Verarbeitung für die betroffene Person.</p>
+<p>Ihnen steht das Recht zu, Auskunft darüber zu verlangen, ob die Sie betreffenden personenbezogenen Daten in ein Drittland oder an eine internationale Organisation übermittelt werden. In diesem Zusammenhang können Sie verlangen, über die geeigneten Garantien gem. Art. 46 DS-GVO im Zusammenhang mit der Übermittlung unterrichtet zu werden.</p>
+<h4>Recht auf Berichtigung</h4>
+<p>Sie haben ein Recht auf Berichtigung und/oder Vervollständigung gegenüber dem Verantwortlichen, sofern die verarbeiteten personenbezogenen Daten, die Sie betreffen, unrichtig oder unvollständig sind. Der Verantwortliche hat die Berichtigung unverzüglich vorzunehmen.</p>
+<h4>Recht auf Einschränkung der Verarbeitung</h4>
+<p>Unter den folgenden Voraussetzungen können Sie die Einschränkung der Verarbeitung der Sie betreffenden personenbezogenen Daten verlangen:</p>
+<p>a. wenn Sie die Richtigkeit der Sie betreffenden personenbezogenen für eine Dauer bestreiten, die es dem Verantwortlichen ermöglicht, die Richtigkeit der personenbezogenen Daten zu überprüfen;</p>
+<p>b. die Verarbeitung unrechtmäßig ist und Sie die Löschung der personenbezogenen Daten ablehnen und stattdessen die Einschränkung der Nutzung der personenbezogenen Daten verlangen;</p>
+<p>c. der Verantwortliche die personenbezogenen Daten für die Zwecke der Verarbeitung nicht länger benötigt, Sie diese jedoch zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen benötigen, oder</p>
+<p>d. wenn Sie Widerspruch gegen die Verarbeitung gemäß Art. 21 Abs. 1 DS-GVO eingelegt haben und noch nicht feststehen, ob die berechtigten Gründe des Verantwortlichen gegenüber Ihren Gründen überwiegen.</p>
+<p>Wurde die Verarbeitung der Sie betreffenden personenbezogenen Daten eingeschränkt, dürfen diese Daten – von ihrer Speicherung abgesehen – nur mit Ihrer Einwilligung oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder zum Schutz der Rechte einer anderen natürlichen oder juristischen Person oder aus Gründen eines wichtigen öffentlichen Interesses der Union oder eines Mitgliedstaats verarbeitet werden.</p>
+<p>Wurde die Einschränkung der Verarbeitung nach den o.g. Voraussetzungen eingeschränkt, werden Sie von dem Verantwortlichen unterrichtet bevor die Einschränkung aufgehoben wird.</p>
+<h4>Recht auf Löschung</h4>
+<p>Sie können von dem Verantwortlichen verlangen, dass die Sie betreffenden personenbezogenen Daten unverzüglich gelöscht werden, und der Verantwortliche ist verpflichtet diese Daten unverzüglich zu löschen, sofern einer der folgenden Gründe zutrifft:</p>
+<p>a. Die Sie betreffenden personenbezogenen Daten sind für die Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr notwendig.</p>
+<p>b. Sie widerrufen Ihre Einwilligung, auf die sich die Verarbeitung gem. Art. 6 Abs. 1 lit. a oder Art. 9 Abs. 2 lit. a DS-GVO stützte, und es fehlt an einer anderweitigen Rechtsgrundlage für die Verarbeitung.</p>
+<p>c. Sie legen gem. Art. 21 Abs. 1 DS-GVO Widerspruch gegen die Verarbeitung ein und es liegen keine vorrangigen berechtigten Gründe für die Verarbeitung vor, oder die Sie legen gem. Art. 21 Abs. 2 DS-GVO Widerspruch gegen die Verarbeitung ein.</p>
+<p>d. Die Sie betreffenden personenbezogenen Daten wurden unrechtmäßig verarbeitet.</p>
+<p>e. Die Löschung der Sie betreffenden personenbezogenen Daten ist zur Erfüllung einer rechtlichen Verpflichtung nach dem Unionsrecht oder dem Recht der Mitgliedstaaten erforderlich, dem der Verantwortliche unterliegt.</p>
+<p>f. Die Sie betreffenden personenbezogenen Daten wurden in Bezug auf angebotene Dienste der Informationsgesellschaft gemäß Art. 8 Abs. 1 DS-GVO erhoben.</p>
+<p>Hat der Verantwortliche die Sie betreffenden personenbezogenen Daten öffentlich gemacht und ist er gem. Art. 17 Abs. 1 DS-GVO zu deren Löschung verpflichtet, so trifft er unter Berücksichtigung der verfügbaren Technologie und der Implementierungskosten angemessene Maßnahmen, auch technischer Art, um für die Datenverarbeitung Verantwortliche, die die personenbezogenen Daten verarbeiten, darüber zu informieren, dass Sie als betroffene Person von ihnen die Löschung aller Links zu diesen personenbezogenen Daten oder von Kopien oder Replikationen dieser personenbezogenen Daten verlangt hat.</p>
+<p>Das Recht auf Löschung besteht nicht, soweit die Verarbeitung erforderlich ist</p>
+<p>a. zur Ausübung des Rechts auf freie Meinungsäußerung und Information;</p>
+<p>b. zur Erfüllung einer rechtlichen Verpflichtung, die die Verarbeitung nach dem Recht der Union oder der Mitgliedstaaten, dem der Verantwortliche unterliegt, erfordert, oder zur Wahrnehmung einer Aufgabe, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt erfolgt, die dem Verantwortlichen übertragen wurde;</p>
+<p>c. aus Gründen des öffentlichen Interesses im Bereich der öffentlichen Gesundheit gemäß Art. 9 Abs. 2 lit. h und i sowie Art. 9 Ab. 3 DS-GVO;</p>
+<p>d. für im öffentlichen Interesse liegende Archivzwecke, wissenschaftliche oder historische Forschungszwecke oder für statistische Zwecke gem. Art. 89 Abs. 1 DS-GVO, soweit das in Abs. 1 genannte Recht voraussichtlich die Verwirklichung der Ziele dieser Verarbeitung unmöglich macht oder ernsthaft beeinträchtigt, oder</p>
+<p>e. zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+<h4>Recht auf Unterrichtung</h4>
+<p>Haben Sie das Recht auf Berichtigung, Löschung oder Einschränkung der Verarbeitung gegenüber dem Verantwortlichen geltend gemacht, ist dieser verpflichtet, allen Empfängern, denen die Sie betreffenden personenbezogenen Daten offengelegt wurden, diese Berichtigung oder Löschung der Daten oder Einschränkung der Verarbeitung mitzuteilen, es sei denn, dies erweist sich als unmöglich oder ist mit einem unverhältnismäßigen Aufwand verbunden.</p>
+<p>Ihnen steht gegenüber dem Verantwortlichen das Recht zu, über diese Empfänger unterrichtet zu werden.</p>
+<h4>Recht auf Datenübertragbarkeit</h4>
+<p>Sie haben das Recht, die Sie betreffenden personenbezogenen Daten, die Sie dem Verantwortlichen bereitgestellt haben, in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten. Außerdem haben Sie das Recht diese Daten einem anderen Verantwortlichen ohne Behinderung durch den Verantwortlichen, dem die personenbezogenen Daten bereitgestellt wurden, zu übermitteln, sofern</p>
+<p>a. die Verarbeitung auf einer Einwilligung gem. Art. 6 Abs. 1 lit. a DS-GVO oder Art. 9 Abs. 2 lit. a DS-GVO oder auf einem Vertrag gem. Art. 6 Abs. 1 lit. b DS-GVO beruht und</p>
+<p>b. die Verarbeitung mithilfe automatisierter Verfahren erfolgt.</p>
+<p>In Ausübung dieses Rechts haben Sie ferner das Recht zu erwirken, dass die Sie betreffenden personenbezogenen Daten direkt von einem Verantwortlichen einem anderen Verantwortlichen übermittelt werden, soweit dies technisch machbar ist. Freiheiten und Rechte anderer Personen dürfen hierdurch nicht beeinträchtigt werden.</p>
+<p>Das Recht auf Datenübertragbarkeit gilt nicht für eine Verarbeitung personenbezogener Daten, die für die Wahrnehmung einer Aufgabe erforderlich ist, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt erfolgt, die dem Verantwortlichen übertragen wurde.</p>
+<p>Widerspruchsrecht:</p>
+<p>Sie haben das Recht, aus Gründen, die sich aus ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung der Sie betreffenden personenbezogenen Daten, die aufgrund von Art. 6 Abs. 1 lit. e oder f DS-GVO erfolgt, Widerspruch einzulegen; dies gilt auch für ein auf diese Bestimmungen gestütztes Profiling.</p>
+<p>Der Verantwortliche verarbeitet die Sie betreffenden personenbezogenen Daten nicht mehr, es sei denn, er kann zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+<p>Werden die Sie betreffenden personenbezogenen Daten verarbeitet, um Direktwerbung zu betreiben, haben Sie das Recht, jederzeit Widerspruch gegen die Verarbeitung der Sie betreffenden personenbezogenen Daten zum Zwecke derartiger Werbung einzulegen; dies gilt auch für das Profiling, soweit es mit solcher Direktwerbung in Verbindung steht.</p>
+<p>Widersprechen Sie der Verarbeitung für Zwecke der Direktwerbung, so werden die Sie betreffenden personenbezogenen Daten nicht mehr für diese Zwecke verarbeitet.</p>
+<p>Sie haben die Möglichkeit, im Zusammenhang mit der Nutzung von Diensten der Informationsgesellschaft – ungeachtet der Richtlinie 2002/58/EG – Ihr Widerspruchsrecht mittels automatisierter Verfahren auszuüben, bei denen technische Spezifikationen verwendet werden.</p>
+<p>Recht auf Widerruf der datenschutzrechtlichen Einwilligungserklärung</p>
+<p>Sie haben das Recht, Ihre datenschutzrechtliche Einwilligungserklärung jederzeit zu widerrufen. Durch den Widerruf der Einwilligung wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung nicht berührt.</p>
+<p>Automatisierte Entscheidung im Einzelfall einschließlich Profiling</p>
+<p>Sie haben das Recht, nicht einer ausschließlich auf einer automatisierten Verarbeitung – einschließlich Profiling – beruhenden Entscheidung unterworfen zu werden, die ihr gegenüber rechtliche Wirkung entfaltet oder sie in ähnlicher Weise erheblich beeinträchtigt. Dies gilt nicht, wenn die Entscheidung</p>
+<p>a. für den Abschluss oder die Erfüllung eines Vertrags zwischen Ihnen und dem Verantwortlichen erforderlich ist,</p>
+<p>b. aufgrund von Rechtsvorschriften der Union oder der Mitgliedstaaten, denen der Verantwortliche unterliegt, zulässig ist und diese Rechtsvorschriften angemessene Maßnahmen zur Wahrung Ihrer Rechte und Freiheiten sowie Ihrer berechtigten Interessen enthalten oder</p>
+<p>c. mit Ihrer ausdrücklichen Einwilligung erfolgt.</p>
+<p>Allerdings dürfen diese Entscheidungen nicht auf besonderen Kategorien personenbezogener Daten nach Art. 9 Abs. 1 DS-GVO beruhen, sofern nicht Art. 9 Abs. 2 lit. a oder g gilt und angemessene Maßnahmen zum Schutz der Rechte und Freiheiten sowie Ihrer berechtigten Interessen getroffen wurden.</p>
+<p>Hinsichtlich der in a. und c. genannten Fälle trifft der Verantwortliche angemessene Maßnahmen, um die Rechte und Freiheiten sowie Ihre berechtigten Interessen zu wahren, wozu mindestens das Recht auf Erwirkung des Eingreifens einer Person seitens des Verantwortlichen, auf Darlegung des eigenen Standpunkts und auf Anfechtung der Entscheidung gehört.</p>
+<p>Recht auf Beschwerde bei einer Aufsichtsbehörde:</p>
+<p>Unbeschadet eines anderweitigen verwaltungsrechtlichen oder gerichtlichen Rechtsbehelfs steht Ihnen das Recht auf Beschwerde bei einer Aufsichtsbehörde, insbesondere in dem Mitgliedstaat ihres Aufenthaltsorts, ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes, wenn Sie der Ansicht sind, dass die Verarbeitung der Sie betreffenden personenbezogenen Daten gegen die DS-GVO verstößt.</p>
+<p>Die Aufsichtsbehörde, bei der die Beschwerde eingereicht wurde, unterrichtet den Beschwerdeführer über den Stand und die Ergebnisse der Beschwerde einschließlich der Möglichkeit eines gerichtlichen Rechtsbehelfs nach Art. 78 DS-GVO.</p>
+<p>§8 Auskunfts-,Widerspruchs-, Berichtigungs- und Beseitigungsmöglichkeit</p>
+<p>Sie haben jederzeit die Möglichkeit, Ihre Einwilligung zur Verarbeitung der personenbezogenen Daten mit Wirkung für die Zukunft zu widerrufen und Ihre personenbezogenen Daten löschen bzw. abändern zu lassen. Sind die Daten zur Erfüllung des Vertrages oder zur Durchführung vorvertraglicher Maßnahmen erforderlich, ist eine vorzeitige Löschung der Daten nur möglich, soweit nicht vertragliche oder gesetzliche Verpflichtungen einer Löschung entgegenstehen.</p>
+<p>Auskunfts-, Berichtigungs- und Löschungsbegehren sowie der Widerruf bzw. der Widerspruch bezüglich der weitergehenden Nutzung der Daten eventuell an uns erteilter Einwilligungen können wie folgt formlos erklärt werden:</p>
+<p>per Post:</p>
+<h4>Fingersteinstr. 2</h4>
+<h4>D – 07318 - Saalfeld</h4>
+<h4>per Telefon: +49 3671 55150</h4>
+<h4>per Telefax: +49 3671 551512</h4>
+<h4>per E-Mail: info@bestattungvelke.de</h4>
+<h4>§9 Cookies</h4>
+<p>Wir verwenden für unsere Webseiten KEINE so genannte „Cookies“. Cookies sind kleine Textdateien, die auf Ihrem Rechner abgelegt und von Ihrem Browser gespeichert werden. Mit dem Setzen von Cookies kann unser Webserver Ihren Browser, Ihre individuellen Einstellungen in unseren Webseiten und gegebenenfalls Teile der Anmeldedaten in verschlüsselter Form erkennen, Ihnen auf diese Weise die Benutzung unserer Seiten erleichtern und ein automatisches Einloggen ermöglichen.</p>
+<h4>Die Spracheinstellung ist DEUTSCH</h4>
+<p>Der Zweck der Verwendung technisch notwendiger Cookies ist, die Nutzung von Websites für die Nutzer zu vereinfachen. Einige Funktionen unserer Internetseite können ohne den Einsatz von Cookies nicht angeboten werden. Für dies ist es erforderlich, dass der Browser auch nach einem Wechsel der Seite wiedererkannt wird. Die durch technisch notwendige Cookies erhobenen Nutzerdaten werden nicht zur Erstellung von Nutzerprofilen verwendet.</p>
+<p>Rechtsgrundlage für die Verarbeitung personenbezogener Daten unter Verwendung von Cookies ist unser berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO.</p>
+<p>Cookies werden auf dem Rechner des Nutzers gespeichert und von diesem an unsere Seite übermittelt. Daher haben Sie als Nutzer auch die volle Kontrolle über die Verwendung von Cookies. Über Ihre Browsereinstellungen haben Sie die Möglichkeit, Cookies abzulehnen, Cookies von Ihrem Rechner zu löschen, Cookies zu blockieren oder vor dem Setzen eines Cookies angefragt zu werden. Die von uns gesetzten Cookies werden nach jeder Sitzung wieder von Ihrem Rechner gelöscht. Bei Deaktivierung von Cookies für unsere Webseite, können möglicherweise nicht mehr alle Funktionen der Webseite vollumfänglich genutzt werden.</p>
+<p>X Wir setzen keine Cookies von Drittanbietern ein, nach folgender Maßgabe:</p>
+<h4>§10 Minderjährigenschutz</h4>
+<p>Kinder und Personen unter 18 Jahren sollten ohne Zustimmung der Eltern oder Erziehungsberechtigten keine personenbezogenen Daten an uns übermitteln. Wir fordern keine personenbezogenen Daten von Kindern an, sammeln diese nicht und geben sie nicht</p>
+<p>an Dritte weiter.</p>
+</details></div></section>
+<footer>Unverbindlicher Entwurf</footer>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fixTel(){document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.href=a.getAttribute('href').replace(/\s/g,'')})}
+fixTel();
+// Wort für Wort einfärben
+document.querySelectorAll('[data-ink]').forEach(function(el){
+ var t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+});
+function ink(){
+ var vh=innerHeight;
+ document.querySelectorAll('[data-ink]').forEach(function(el){
+  var r=el.getBoundingClientRect(),w=el.querySelectorAll('.w');
+  var p=Math.min(1,Math.max(0,(vh*0.92-r.top)/(vh*0.45)));
+  var n=Math.round(p*w.length);
+  for(var i=0;i<w.length;i++)w[i].classList.toggle('on',i<n||rm);
+ });
+}
+// Einblendung
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector)e.target.querySelectorAll('.bul').forEach(function(b,i){setTimeout(function(){b.classList.add('in')},i*150)});var b=e.target.querySelector('.bul');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},400);
+document.querySelectorAll('.tile,.photo').forEach(function(t){t.addEventListener('touchstart',function(){t.classList.add('tap');setTimeout(function(){t.classList.remove('tap')},700)},{passive:true})});
+// Lichtstrahlen
+var g=document.getElementById('rays'),N=9,rays=[];
+for(var i=0;i<N;i++){var a=-62+i*(124/(N-1));var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d','M500 700 L'+(500-26)+' -200 L'+(500+26)+' -200Z');p.setAttribute('fill','url(#rg)');p.setAttribute('class','ray');
+ p.style.transformBox='view-box';p.style.transformOrigin='500px 700px';p.setAttribute('data-a',a);g.appendChild(p);rays.push(p)}
+var hero=document.getElementById('start'),glow=document.getElementById('glow'),bar=document.getElementById('barI'),st=document.getElementById('stepTxt');
+var steps=['Erreichbar, Tag und Nacht','Persönlich an Ihrer Seite','Ein würdevoller Abschied'];
+var ticking=false;
+function frame(){
+ ticking=false;
+ var r=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;
+ var p=rm?1:Math.min(1,Math.max(0,-r.top/tot));
+ rays.forEach(function(el,i){var a=parseFloat(el.getAttribute('data-a'));var s=Math.min(1,p*1.25);
+  el.style.transform='rotate('+(a*s*(0.35+0.65*s))+'deg)';el.style.opacity=(0.15+0.85*Math.min(1,p*1.6)).toFixed(3)});
+ glow.style.opacity=(0.4+0.6*p).toFixed(3);
+ bar.style.width=(p*100)+'%';
+ st.textContent=steps[Math.min(2,Math.floor(p*3))];
+ ink();
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+})();
+</script>
+</body></html>
